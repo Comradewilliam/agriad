@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Officer Management | AgriAdvisory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public_Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#ffdcc5",
+              "surface-bright": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "on-surface-variant": "#414844",
+              "inverse-surface": "#2e3132",
+              "surface-tint": "#2c694e",
+              "surface-container-high": "#e7e8e9",
+              "surface": "#f8f9fa",
+              "on-tertiary-container": "#d19b75",
+              "on-primary-container": "#76b394",
+              "error": "#ba1a1a",
+              "secondary-container": "#8bfe32",
+              "primary-container": "#00452e",
+              "on-secondary-fixed-variant": "#245100",
+              "on-secondary-container": "#367200",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#002d1c",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#95d4b3",
+              "surface-dim": "#d9dadb",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#0b2000",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed": "#301400",
+              "secondary": "#326b00",
+              "secondary-fixed-dim": "#70e000",
+              "outline-variant": "#c1c1c2",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#f4bb92",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "tertiary": "#3e1e03",
+              "on-surface": "#191c1d",
+              "on-tertiary-fixed-variant": "#653d1e",
+              "tertiary-container": "#583315",
+              "on-primary-fixed": "#002114",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#95d4b3",
+              "outline": "#717973",
+              "on-primary-fixed-variant": "#0e5138",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#8bfe32",
+              "primary-fixed": "#b1f0ce"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Public Sans', sans-serif;
+        background-color: #f8f9fa;
+      }
+      h1, h2, h3 {
+        font-family: 'Manrope', sans-serif;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-background">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="flex flex-col fixed left-0 top-0 h-full p-4 h-screen w-64 border-r-0 bg-[#f3f4f5] dark:bg-slate-900 font-['Public_Sans'] text-sm font-medium">
+<div class="mb-8 px-2">
+<h1 class="font-['Manrope'] font-extrabold text-[#1B4332] text-xl">AgriAdvisory</h1>
+<p class="text-xs text-slate-500 uppercase tracking-widest mt-1">Officer Portal</p>
+</div>
+<div class="flex items-center gap-3 p-3 mb-8 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of a male agricultural officer in a clean office setting, soft professional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfre_5OsdOjmf3eO4_dn243sg339rv7w0ZQ0aIi2OBk-_lBgiDNbfApJj1A-Es5OJwkVcVUqrlXKK1o-cqmpu5m5MMekgIG0zXQAV1dzm2jLxEpXrYNpyfbjru_VHPSKE1hnHnb_hJ8UFXNde_wUgK0luwvwlJtyTr4lE_PGqg-r18uqXKF3gQZXndNmkyksL0DKM8ueUiMToCidpBA6kt1HS09L_XRDHNAkmbITh4kQTcJjZd8QiTdW3TJNr73XyinDNtwDCQOL4"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">Officer Profile</p>
+<p class="text-[10px] text-slate-500">Management Mode</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">folder_shared</span> Directory
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">edit_note</span> Content
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">forum</span> Messaging
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">history_edu</span> Audit Logs
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-[#1B4332] dark:text-emerald-400 rounded-lg shadow-sm" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">manage_accounts</span> Users
+            </a>
+</nav>
+<div class="mt-auto pt-4 border-t border-slate-200">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-error hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">logout</span> Logout
+            </a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 p-8 min-h-screen">
+<!-- Header Section -->
+<header class="flex justify-between items-end mb-12">
+<div>
+<nav class="text-xs text-on-surface-variant flex gap-2 mb-2">
+<span>Admin</span> <span>/</span> <span class="text-primary font-bold">Officer Management</span>
+</nav>
+<h2 class="text-4xl font-extrabold text-primary tracking-tight">Officer Management</h2>
+<p class="text-on-surface-variant mt-2 max-w-lg">Create, monitor, and manage agricultural officers across various administrative wards.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 bg-white border border-outline-variant/20 rounded-full text-primary font-bold shadow-sm flex items-center gap-2 hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">download</span> Export Directory
+                </button>
+</div>
+</header>
+<div class="grid grid-cols-12 gap-8">
+<!-- Create Officer Form (Bento Grid Style) -->
+<section class="col-span-12 lg:col-span-4 space-y-8">
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-[0_8px_24px_rgba(25,28,29,0.04)]">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-lg bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-secondary-container">person_add</span>
+</div>
+<h3 class="text-xl font-bold text-primary">New Officer Profile</h3>
+</div>
+<form class="space-y-5">
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant px-1">FULL NAME</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all text-sm" placeholder="e.g. Juma Omari" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant px-1">PHONE NUMBER</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all text-sm" placeholder="+255 700 000 000" type="tel"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs font-bold text-on-surface-variant px-1">AREA OF WORK (WARD)</label>
+<select class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all text-sm appearance-none">
+<option>Select Ward</option>
+<option>Kondoa</option>
+<option>Mpwapwa</option>
+<option>Kongwa</option>
+<option>Bahi</option>
+</select>
+</div>
+<hr class="border-t border-surface-container-high my-6"/>
+<div class="space-y-4">
+<p class="text-xs font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">lock</span> LOGIN CREDENTIALS
+                            </p>
+<div class="space-y-1">
+<label class="text-xs text-on-surface-variant px-1">OFFICER EMAIL / ID</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all text-sm" placeholder="officer.name@agriadvisory.co.tz" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-on-surface-variant px-1">INITIAL PASSWORD</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all text-sm" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<button class="w-full mt-6 py-4 bg-gradient-to-r from-primary to-primary-container text-white rounded-full font-bold shadow-lg shadow-primary/10 hover:opacity-90 transition-opacity" type="submit">
+                            Create Officer Account
+                        </button>
+</form>
+</div>
+<!-- Stats/Brief Card -->
+<div class="bg-primary p-6 rounded-xl text-white relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-primary-fixed text-sm font-medium mb-1">Active Staff</p>
+<h4 class="text-4xl font-black">124</h4>
+<div class="mt-4 flex items-center gap-2 text-xs text-primary-fixed-dim">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+4 new this month</span>
+</div>
+</div>
+<div class="absolute -right-4 -bottom-4 opacity-10">
+<span class="material-symbols-outlined text-9xl">groups</span>
+</div>
+</div>
+</section>
+<!-- Table View Section -->
+<section class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-low rounded-xl overflow-hidden">
+<div class="p-6 flex justify-between items-center bg-white/50 backdrop-blur-sm border-b border-surface-container-high">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-xl">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-surface border-none rounded-full text-sm focus:ring-1 focus:ring-primary/20" placeholder="Search officers..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors"><span class="material-symbols-outlined">filter_list</span></button>
+<button class="p-2 hover:bg-surface-container-high rounded-lg transition-colors"><span class="material-symbols-outlined">sort</span></button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-black text-on-surface-variant tracking-widest uppercase">
+<th class="px-6 py-4">Officer Details</th>
+<th class="px-6 py-4">Ward</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4">Last Active</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<!-- Row 1 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close-up portrait of an African male professional smiling, neutral studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjPW4QkrQnLuNramlq082XCQ05J1UjAhg4LXMMVS6iiyESrPOVLyZj6K5DUTbshwJiMYtwq_SM6ACmSksvy95GW33uklRXPMbCJHSCmvSfDCvysZo7MNGqRUHwYgFCpH-TVPQTGjpwRz2rEEK21rVLxLy4Ynk5lsyuMh8YsV3BvPWYNIrTCCnE-ZcXPGCLdqpDGAR-hPgY8MQfp99BlGcRr_nIVbf7FfdzDN0_rnHSX2crF-vHfslDwy3qC6UP5Sx6yC4LJJO_YYs"/>
+</div>
+<div>
+<p class="font-bold text-primary">Kassim Majaliwa</p>
+<p class="text-xs text-on-surface-variant">+255 754 123 456</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">Kondoa North</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-xs">2 hours ago</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low/50 hover:bg-white transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a female professional with braided hair in a bright office environment, natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYZIbfqc0pPCDH255PDsQMbt57l5syf61d4WPk9we8RoZVQXBFe7FcIQDwmjovzYrLG1Ng5beAoak1Atlo817Fmmy-y307-ZXvjw2BGGxG2y5EaahnhUSs-lih9pEjAT8wKYN4Lc25COcofc6TnSD3UDi18OTcW0lRqiNbs0qM6VNsuCDjPvmi-ISL5DnbXcSb2ZCv5FHjzfQLjGG9wzzZN5U1OtZZbE8qu5xahoRFrUH18dV6arPvscgOLXTGGvzVRLepRtFD6KQ"/>
+</div>
+<div>
+<p class="font-bold text-primary">Sarah Mshana</p>
+<p class="text-xs text-on-surface-variant">+255 782 991 002</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">Bahi Central</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-xs">Yesterday</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Woman in a modern workstation, soft focus background, professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2nYLEopVhuUgFHtIL7kYuAoOnYdkhaejVpZft9eW-jWgJq4hYIYep4Nh_sgff5HkWnXRVEKq-VW4s1lVE-S0olfcEf9xnnUB15YXi_o7bVwWDrC1R17uc1dMTLR5ek4KJX41Uwz9q0I01qhYcuDBkyNK7D6oigxMOK83a3vwhMi0wim8hLjF1RkBiiYmisLy3xpfeJI9Cm0bj_2OxgkeykJvhy4wFt9evfB31r4OTgmrzAjXkROO3AlvWB4gbW_-fw3CLdphAjIA"/>
+</div>
+<div>
+<p class="font-bold text-primary">Esther Lukago</p>
+<p class="text-xs text-on-surface-variant">+255 621 443 210</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">Mpwapwa West</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-surface-dim"></div>
+<span class="text-xs font-medium text-on-surface-variant">On Leave</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-xs">5 days ago</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low/50 hover:bg-white transition-colors">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Middle-aged man in formal wear, bright corporate background, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTmgndWkxUhwF5rX9jNOT68IxHWRGE1CF9zzY8RB-dFcYZRqnSc3dA0I99iN1gCngHJM3JgIObdQjacn8MkpXEjcTh-WI_cJ00YbDRBTt3C72_Axfa36Pfjm7JPUHqpahegDH9gKZLtXVKu7SvOMI4yRHAToQi6O58xPU_ZOwEo2h5yXUVn05HtKKoOPGkJI7vDaYm8CDYPymDgCjOY2pVCdx-CxwgL4Hv2rok_XQKaPxcnVq7APULjkdZH6li6qwgqMGG_kaeGKY"/>
+</div>
+<div>
+<p class="font-bold text-primary">Godwin Temba</p>
+<p class="text-xs text-on-surface-variant">+255 711 009 887</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold">Kongwa South</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-xs font-medium">Active</span>
+</div>
+</td>
+<td class="px-6 py-5 text-on-surface-variant text-xs">10 mins ago</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">more_vert</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-6 bg-white/50 border-t border-surface-container-high flex justify-between items-center">
+<p class="text-xs text-on-surface-variant">Showing 4 of 124 officers</p>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface text-primary rounded-lg text-xs font-bold disabled:opacity-50" disabled="">Previous</button>
+<button class="px-4 py-2 bg-surface text-primary rounded-lg text-xs font-bold">Next</button>
+</div>
+</div>
+</div>
+<!-- Guidance/Information Card -->
+<div class="mt-8 grid grid-cols-2 gap-6">
+<div class="p-6 bg-primary-fixed rounded-xl border border-primary/5">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary text-3xl">info</span>
+<div>
+<h4 class="font-bold text-primary">System Access Policy</h4>
+<p class="text-xs text-on-primary-fixed-variant mt-1 leading-relaxed">Officers can only access data relevant to their assigned ward. Temporary overrides must be approved by the Regional Lead.</p>
+</div>
+</div>
+</div>
+<div class="p-6 bg-tertiary-fixed rounded-xl border border-tertiary/5">
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-tertiary text-3xl">security</span>
+<div>
+<h4 class="font-bold text-tertiary">Credential Security</h4>
+<p class="text-xs text-on-tertiary-fixed-variant mt-1 leading-relaxed">Password complexity is enforced. Officers will be prompted to change their temporary password on first login.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer (Authority: JSON) -->
+<footer class="ml-64 bg-[#1B4332] dark:bg-slate-950 text-white full-width py-12 w-full flex flex-col items-center space-y-4">
+<div class="flex gap-8 text-xs font-['Public_Sans']">
+<a class="opacity-80 hover:opacity-100 underline" href="#">Masharti</a>
+<a class="opacity-80 hover:opacity-100 underline" href="#">Faragha</a>
+<a class="opacity-80 hover:opacity-100 underline" href="#">Msaada</a>
+</div>
+<p class="text-xs opacity-80">© 2024 AgriAdvisory. Haki zote zimehifadhiwa.</p>
+</footer>
+</body></html>

@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Logs &amp; Reports | The Grounded Editorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#367200",
+              "tertiary": "#3e1e03",
+              "surface-container-high": "#e7e8e9",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary-fixed-dim": "#70e000",
+              "on-primary-container": "#76b394",
+              "background": "#f8f9fa",
+              "outline": "#717973",
+              "surface-tint": "#2c694e",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#8bfe32",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-container-low": "#f3f4f5",
+              "on-background": "#191c1d",
+              "on-tertiary-fixed": "#301400",
+              "error": "#ba1a1a",
+              "primary-container": "#00452e",
+              "error-container": "#ffdad6",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "tertiary-fixed": "#ffdcc5",
+              "on-secondary-fixed": "#0b2000",
+              "inverse-surface": "#2e3132",
+              "secondary": "#326b00",
+              "on-primary-fixed-variant": "#0e5138",
+              "on-secondary-fixed-variant": "#245100",
+              "secondary-container": "#8bfe32",
+              "primary": "#002d1c",
+              "outline-variant": "#c1c8c2",
+              "on-surface-variant": "#414844",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-container": "#d19b75",
+              "on-primary-fixed": "#002114",
+              "on-tertiary-fixed-variant": "#653d1e",
+              "surface": "#f8f9fa",
+              "primary-fixed": "#b1f0ce",
+              "tertiary-fixed-dim": "#f4bb92",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#95d4b3",
+              "on-surface": "#191c1d",
+              "surface-container": "#edeeef",
+              "primary-fixed-dim": "#95d4b3",
+              "tertiary-container": "#583315"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-shift-no-border {
+            border: none !important;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-background antialiased overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 h-16 bg-[#f3f4f5] dark:bg-zinc-900 tonal-shift-no-border">
+<div class="flex items-center justify-between px-6 w-full max-w-screen-2xl mx-auto h-full">
+<div class="flex items-center gap-4">
+<span class="font-manrope font-bold tracking-tight text-xl font-extrabold text-[#1B4332] dark:text-emerald-500" style="">AgriAdvisory</span>
+</div>
+<div class="hidden md:flex flex-1 max-w-md mx-8">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" style="">search</span>
+<input class="w-full bg-surface-container-high border-none rounded-xl py-2 pl-10 pr-4 focus:ring-2 focus:ring-primary/20 transition-all text-sm" placeholder="Search system logs..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-full hover:bg-emerald-50/50 dark:hover:bg-emerald-900/20 transition-colors cursor-pointer active:opacity-80" style="">
+<span class="material-symbols-outlined text-[#1B4332] dark:text-emerald-400" style="">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-emerald-50/50 dark:hover:bg-emerald-900/20 transition-colors cursor-pointer active:opacity-80" style="">
+<span class="material-symbols-outlined text-[#1B4332] dark:text-emerald-400" style="">swap_horiz</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden ml-2 ring-2 ring-primary-fixed">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a senior system administrator in a modern office setting, soft lighting, tech focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO0cfRRd4cQpfAZY1UzgHPQs10CrU0sBQ0bMmxVdmbKDMYF6HngmLrfkp1GqmFKrfV2kHfJI2PBMY8MYXgEkvwL24C8qZN36sjzKl-Xf-tfAB_eqTPVFVdm8VoesvTm6DLq_a0doK8jfO9jeUAxGzKeL8vsGHnW-jW0nym_x-IqDPaw1vNxhgWfS2tqV3ZKtcwNiSpjmlXIsyL_GRkLZjBWHiKGivkY36dl6Y3Yjh8pfByyCJ9OsGiZIsynZMCXCziemQd_XabBpc" style=""/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-64 bg-gradient-to-r from-[#f3f4f5] to-[#f8f9fa] hidden lg:block z-40">
+<div class="flex flex-col h-full py-20 px-4 font-public-sans text-sm font-medium">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-bold text-[#1B4332]" style="">Admin Portal</h2>
+<p class="text-xs text-outline" style="">Admin Mode</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Farmer Directory</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">cloud_sync</span>
+<span>Weather Advisory</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span>Officers</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 bg-emerald-100/50 dark:bg-emerald-900/30 text-[#1B4332] dark:text-emerald-300 font-bold rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history_edu</span>
+<span>Audit Logs</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 dark:hover:bg-zinc-800/50 rounded-xl hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>Content Manager</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full bg-gradient-to-br from-[#002d1c] to-[#00452e] text-white rounded-full py-3 px-4 flex items-center justify-center gap-2 mb-6 shadow-lg active:scale-95 transition-all" style="">
+<span class="material-symbols-outlined" style="">add</span>
+<span class="" style="">New Advisory</span>
+</button>
+<a class="group flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 rounded-xl" href="#" style="">
+<span class="material-symbols-outlined" style="">settings</span>
+<span class="" style="">Settings</span>
+</a>
+<a class="group flex items-center gap-3 px-4 py-3 text-zinc-600 dark:text-zinc-400 hover:bg-zinc-200/50 rounded-xl" href="#" style="">
+<span class="material-symbols-outlined" style="">help</span>
+<span class="" style="">Support</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-20 pb-24 px-6 md:px-12 max-w-screen-2xl mx-auto min-h-screen">
+<!-- Header Section -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl font-headline font-bold text-primary tracking-tight mb-2" style="">System Audit &amp; Governance</h1>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed" style="">
+                    Review comprehensive system activities, monitor AI performance, and manage officer access. All logs are immutably recorded for compliance and reporting.
+                </p>
+</div>
+<div class="flex items-center gap-3">
+<button class="bg-surface-container-low text-primary px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:bg-surface-container-high transition-colors" style="">
+<span class="material-symbols-outlined" style="">download</span>
+                    Export CSV
+                </button>
+<button class="bg-secondary-container text-on-secondary-container px-6 py-2.5 rounded-full font-bold flex items-center gap-2 hover:opacity-90 transition-opacity" style="">
+<span class="material-symbols-outlined" style="">print</span>
+                    Generate Report
+                </button>
+</div>
+</header>
+<!-- Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-none flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined" style="">sms</span>
+<span class="text-xs font-bold text-on-secondary-container bg-secondary-fixed/30 px-2 py-1 rounded" style="">+12%</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-extrabold text-primary" style="">12,482</h3>
+<p class="text-sm text-on-surface-variant" style="">SMS Notifications Sent</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-none flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-tertiary-fixed text-on-tertiary-fixed rounded-lg material-symbols-outlined" style="">smart_toy</span>
+<span class="text-xs font-bold text-on-secondary-container bg-secondary-fixed/30 px-2 py-1 rounded" style="">98.2%</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-extrabold text-primary" style="">4,102</h3>
+<p class="text-sm text-on-surface-variant" style="">AI Interactions</p>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl shadow-sm border-none flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-surface-container-high text-primary rounded-lg material-symbols-outlined" style="">gpp_maybe</span>
+<span class="text-xs font-bold text-error px-2 py-1 rounded" style="">3 Pending</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-extrabold text-primary" style="">214</h3>
+<p class="text-sm text-on-surface-variant" style="">Security Alerts</p>
+</div>
+</div>
+<div class="bg-primary text-on-primary p-6 rounded-xl shadow-lg flex flex-col justify-between min-h-[160px]">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-primary-container text-primary-fixed rounded-lg material-symbols-outlined" style="">manage_accounts</span>
+<span class="text-xs font-bold text-primary-fixed border border-primary-container px-2 py-1 rounded" style="">Active</span>
+</div>
+<div>
+<h3 class="text-3xl font-headline font-extrabold" style="">42</h3>
+<p class="text-sm opacity-80" style="">Active System Officers</p>
+</div>
+</div>
+</div>
+<!-- Advanced Filters Bar -->
+<div class="bg-surface-container-low p-4 rounded-xl mb-6 flex flex-wrap items-center gap-4">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg grow">
+<span class="material-symbols-outlined text-outline" style="">filter_list</span>
+<select class="bg-transparent border-none focus:ring-0 text-sm font-medium w-full">
+<option>All Activity Types</option>
+<option>SMS Logs</option>
+<option>AI Responses</option>
+<option>Profile Edits</option>
+<option>Security Audits</option>
+</select>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg grow">
+<span class="material-symbols-outlined text-outline" style="">calendar_today</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-medium w-full" type="text" value="Last 30 Days"/>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-4 py-2 rounded-lg grow">
+<span class="material-symbols-outlined text-outline" style="">person_search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-medium w-full" placeholder="Filter by Officer..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-8 py-2 rounded-lg font-bold text-sm" style="">Apply Filters</button>
+</div>
+<!-- Log Table Section -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline" style="">Timestamp</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline" style="">Actor</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline" style="">Event Type</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline" style="">Target / Description</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline" style="">Status</th>
+<th class="px-6 py-4 text-xs font-bold uppercase tracking-wider text-outline text-right" style="">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low">
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-5 text-sm whitespace-nowrap" style="">
+<div class="font-bold" style="">2023-11-24</div>
+<div class="text-xs text-outline" style="">14:22:10 UTC</div>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center text-xs font-bold text-on-primary-fixed" style="">MK</div>
+<div>
+<div class="font-bold text-sm" style="">M. Kamau</div>
+<div class="text-xs text-outline" style="">Senior Agronomist</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-xs font-bold" style="">SMS_BROADCAST</span>
+</td>
+<td class="px-6 py-5" style="">
+<p class="text-sm font-medium truncate max-w-xs" style="">Irrigation alert sent to 450 farmers in Kiambu cluster.</p>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-1.5 text-secondary font-bold text-xs uppercase" style="">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    Delivered
+                                </div>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<button class="text-outline hover:text-primary transition-colors" style="">
+<span class="material-symbols-outlined" style="">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-5 text-sm whitespace-nowrap" style="">
+<div class="font-bold" style="">2023-11-24</div>
+<div class="text-xs text-outline" style="">13:05:45 UTC</div>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-tertiary-fixed flex items-center justify-center text-xs font-bold text-on-tertiary-fixed" style="">AI</div>
+<div>
+<div class="font-bold text-sm" style="">System Agent</div>
+<div class="text-xs text-outline" style="">LLM-Grounded-v2</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold" style="">AI_ADVISORY</span>
+</td>
+<td class="px-6 py-5" style="">
+<p class="text-sm font-medium truncate max-w-xs" style="">Generated pest control plan for user #9928 (Tomato leaf miner).</p>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-1.5 text-secondary font-bold text-xs uppercase" style="">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    Verified
+                                </div>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<button class="text-outline hover:text-primary transition-colors" style="">
+<span class="material-symbols-outlined" style="">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-5 text-sm whitespace-nowrap" style="">
+<div class="font-bold" style="">2023-11-24</div>
+<div class="text-xs text-outline" style="">12:40:12 UTC</div>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container flex items-center justify-center text-xs font-bold text-on-error-container" style="">SA</div>
+<div>
+<div class="font-bold text-sm" style="">Admin Portal</div>
+<div class="text-xs text-outline" style="">System Root</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="px-3 py-1 bg-surface-container-high text-on-surface rounded-full text-xs font-bold" style="">CONFIG_CHANGE</span>
+</td>
+<td class="px-6 py-5" style="">
+<p class="text-sm font-medium truncate max-w-xs" style="">Updated SMS Gateway endpoint to primary-edge-node.</p>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-bold text-xs uppercase" style="">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                                    Applied
+                                </div>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<button class="text-outline hover:text-primary transition-colors" style="">
+<span class="material-symbols-outlined" style="">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/20 transition-colors">
+<td class="px-6 py-5 text-sm whitespace-nowrap" style="">
+<div class="font-bold" style="">2023-11-24</div>
+<div class="text-xs text-outline" style="">11:15:00 UTC</div>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-xs font-bold text-on-secondary-fixed" style="">LO</div>
+<div>
+<div class="font-bold text-sm" style="">L. Onyango</div>
+<div class="text-xs text-outline" style="">Field Officer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5" style="">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container rounded-full text-xs font-bold" style="">PROFILE_EDIT</span>
+</td>
+<td class="px-6 py-5" style="">
+<p class="text-sm font-medium truncate max-w-xs" style="">Modified farmer #4112 land size from 2.5ha to 3.1ha.</p>
+</td>
+<td class="px-6 py-5" style="">
+<div class="flex items-center gap-1.5 text-secondary font-bold text-xs uppercase" style="">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                                    Approved
+                                </div>
+</td>
+<td class="px-6 py-5 text-right" style="">
+<button class="text-outline hover:text-primary transition-colors" style="">
+<span class="material-symbols-outlined" style="">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between bg-surface-container-low/30 border-t border-surface-container-low">
+<span class="text-sm text-outline font-medium" style="">Showing 1 to 25 of 1,248 logs</span>
+<div class="flex items-center gap-1">
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline disabled:opacity-30" disabled="" style="">
+<span class="material-symbols-outlined" style="">chevron_left</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-sm font-bold" style="">1</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-high text-sm font-bold" style="">2</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-high text-sm font-bold" style="">3</button>
+<span class="px-2 text-outline" style="">...</span>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-high text-sm font-bold" style="">50</button>
+<button class="p-2 rounded-lg hover:bg-surface-container-high text-outline" style="">
+<span class="material-symbols-outlined" style="">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- System Audit Sections -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mt-12">
+<!-- AI Performance Metrics -->
+<div class="lg:col-span-2 bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-xl font-headline font-bold text-primary" style="">AI Performance &amp; Token Usage</h2>
+<span class="text-xs text-outline font-bold" style="">LIVE DATA</span>
+</div>
+<div class="space-y-6">
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-bold" style="">Contextual Relevance Score</span>
+<span class="text-secondary font-bold" style="">94.8%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 94.8%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-bold" style="">Average Latency (Response)</span>
+<span class="font-bold" style="">1.2s</span>
+</div>
+<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 30%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-sm mb-2">
+<span class="font-bold" style="">Token Budget Utilization (Current Month)</span>
+<span class="font-bold text-tertiary" style="">62%</span>
+</div>
+<div class="w-full bg-surface-container-low h-2.5 rounded-full overflow-hidden">
+<div class="bg-tertiary-fixed-dim h-full rounded-full" style="width: 62%"></div>
+</div>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-surface-container-low grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low/50 p-4 rounded-xl">
+<p class="text-xs text-outline uppercase font-bold mb-1" style="">Most Queried Topic</p>
+<p class="font-bold" style="">Maize Leaf Blight</p>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-xl">
+<p class="text-xs text-outline uppercase font-bold mb-1" style="">AI Correction Rate</p>
+<p class="font-bold" style="">0.8%</p>
+</div>
+</div>
+</div>
+<!-- Configuration Audit -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<h2 class="text-xl font-headline font-bold text-primary mb-6" style="">Security Settings</h2>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="">verified_user</span>
+<span class="text-sm font-bold" style="">MFA Required</span>
+</div>
+<div class="w-10 h-5 bg-secondary rounded-full relative">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-outline" style="">sync_alt</span>
+<span class="text-sm font-bold" style="">API Access Logs</span>
+</div>
+<div class="w-10 h-5 bg-secondary rounded-full relative">
+<div class="absolute right-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="flex items-center justify-between p-3 bg-surface-container-low rounded-xl opacity-60">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" style="">settings_backup_restore</span>
+<span class="text-sm font-bold" style="">Auto-Rollback</span>
+</div>
+<div class="w-10 h-5 bg-outline-variant rounded-full relative">
+<div class="absolute left-1 top-1 w-3 h-3 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<div class="mt-8">
+<h3 class="text-xs font-bold text-outline uppercase mb-4 tracking-widest" style="">Recent Config Changes</h3>
+<div class="space-y-3">
+<div class="text-xs border-l-2 border-primary-fixed pl-3 py-1">
+<p class="font-bold" style="">Webhooks Updated</p>
+<p class="text-outline" style="">by Admin 3 hours ago</p>
+</div>
+<div class="text-xs border-l-2 border-primary-fixed pl-3 py-1">
+<p class="font-bold" style="">SMS Rate Limit increased</p>
+<p class="text-outline" style="">by Admin 6 hours ago</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl shadow-[0_-8px_24px_rgba(25,28,29,0.06)] rounded-t-[2rem]">
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 p-2" href="#" style="">
+<span class="material-symbols-outlined" style="">home_max</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 p-2" href="#" style="">
+<span class="material-symbols-outlined" style="">wb_sunny</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">Weather</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 dark:text-zinc-500 p-2" href="#" style="">
+<span class="material-symbols-outlined" style="">smart_toy</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">AI Expert</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-gradient-to-br from-[#002d1c] to-[#00452e] text-white rounded-2xl p-3 shadow-lg -translate-y-2" href="#" style="">
+<span class="material-symbols-outlined" style='font-variation-settings: "FILL" 1;'>history</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">History</span>
+</a>
+</nav>
+</body></html>

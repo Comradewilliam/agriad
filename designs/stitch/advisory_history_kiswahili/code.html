@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="sw"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historia ya Ushauri - AgriAdvisory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public_Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#ffdcc5",
+              "surface-bright": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "on-surface-variant": "#414844",
+              "inverse-surface": "#2e3132",
+              "surface-tint": "#2c694e",
+              "surface-container-high": "#e7e8e9",
+              "surface": "#f8f9fa",
+              "on-tertiary-container": "#d19b75",
+              "on-primary-container": "#76b394",
+              "error": "#ba1a1a",
+              "secondary-container": "#8bfe32",
+              "primary-container": "#00452e",
+              "on-secondary-fixed-variant": "#245100",
+              "on-secondary-container": "#367200",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#002d1c",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#95d4b3",
+              "surface-dim": "#d9dadb",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#0b2000",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed": "#301400",
+              "secondary": "#326b00",
+              "secondary-fixed-dim": "#70e000",
+              "outline-variant": "#c1c8c2",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#f4bb92",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "tertiary": "#3e1e03",
+              "on-surface": "#191c1d",
+              "on-tertiary-fixed-variant": "#653d1e",
+              "tertiary-container": "#583315",
+              "on-primary-fixed": "#002114",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#95d4b3",
+              "outline": "#717973",
+              "on-primary-fixed-variant": "#0e5138",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#8bfe32",
+              "primary-fixed": "#b1f0ce"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-shadow {
+            box-shadow: 0 8px 24px rgba(25, 28, 29, 0.06);
+        }
+        body {
+            background-color: #f8f9fa;
+        }
+    </style>
+</head>
+<body class="font-body text-on-surface">
+<!-- TopNavBar -->
+<nav class="bg-[#f8f9fa] dark:bg-slate-900 flex justify-between items-center px-8 w-full h-16 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-black text-[#1B4332] dark:text-emerald-500 font-['Manrope'] tracking-tight">AgriAdvisory</span>
+<div class="hidden md:flex space-x-6">
+<a class="text-slate-600 dark:text-slate-400 font-['Manrope'] font-bold tracking-tight hover:text-[#1B4332] transition-colors" href="#">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-400 font-['Manrope'] font-bold tracking-tight hover:text-[#1B4332] transition-colors" href="#">Mawasiliano</a>
+<a class="text-slate-600 dark:text-slate-400 font-['Manrope'] font-bold tracking-tight hover:text-[#1B4332] transition-colors" href="#">Huduma</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-surface-container px-4 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-outline text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-40 font-body" placeholder="Tafuta ushauri..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer" data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<main class="max-w-7xl mx-auto px-6 py-12 md:px-12">
+<!-- Header Editorial Section -->
+<header class="mb-12">
+<h1 class="font-headline text-5xl font-extrabold text-primary mb-2 tracking-tight">Historia ya Ushauri</h1>
+<p class="text-on-surface-variant max-w-2xl font-body leading-relaxed">
+                Pitia kumbukumbu zako zote za ushauri wa kilimo. Hapa utapata mazungumzo yako ya kidijitali na yale uliyotuma kupitia SMS.
+            </p>
+</header>
+<!-- Bento Layout for Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Left Column: Filters and Special Groups (SMS) -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Special SMS Group Card -->
+<div class="bg-secondary-container p-6 rounded-xl editorial-shadow relative overflow-hidden group cursor-pointer border-none">
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-4">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="sms" style="font-variation-settings: 'FILL' 1;">sms</span>
+<span class="text-on-secondary-container font-headline font-bold text-xl">Soga za SMS</span>
+</div>
+<p class="text-on-secondary-fixed-variant text-sm font-medium leading-snug mb-4">
+                            Maswali yote uliyotuma kupitia ujumbe mfupi wa simu yamekusanywa hapa kwa urahisi.
+                        </p>
+<div class="flex items-center gap-2">
+<span class="bg-white/40 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-on-secondary-container">Ujumbe 24</span>
+<span class="text-on-secondary-container text-xs font-bold">Fungua →</span>
+</div>
+</div>
+<!-- Aesthetic abstract overlay -->
+<div class="absolute -right-4 -bottom-4 opacity-10 transform group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-[120px]" data-icon="cell_tower">cell_tower</span>
+</div>
+</div>
+<!-- Stats/Context Widget -->
+<div class="bg-surface-container-low p-6 rounded-xl space-y-4">
+<h3 class="font-headline font-bold text-on-surface">Muhtasari wa Mwezi</h3>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<span class="text-xs text-outline font-bold uppercase">Web</span>
+<p class="text-2xl font-headline font-black text-primary">12</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-lg">
+<span class="text-xs text-outline font-bold uppercase">SMS</span>
+<p class="text-2xl font-headline font-black text-secondary">08</p>
+</div>
+</div>
+</div>
+<!-- Filter Quick Links -->
+<div class="space-y-2">
+<span class="text-[10px] font-bold text-outline uppercase tracking-widest px-2">Aina ya Mazao</span>
+<div class="flex flex-wrap gap-2">
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-4 py-2 rounded-full text-xs font-bold cursor-pointer">Mahindi</span>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-bold hover:bg-surface-container-highest transition-colors cursor-pointer">Maharagwe</span>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-bold hover:bg-surface-container-highest transition-colors cursor-pointer">Mchele</span>
+<span class="bg-surface-container-high text-on-surface-variant px-4 py-2 rounded-full text-xs font-bold hover:bg-surface-container-highest transition-colors cursor-pointer">Nyanya</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Searchable List of Interactions -->
+<div class="lg:col-span-8 space-y-6">
+<!-- Search and View Toggle -->
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface-container-low p-4 rounded-xl">
+<div class="relative w-full sm:w-auto flex-grow">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-surface-container-lowest border-none rounded-lg focus:ring-2 focus:ring-primary/20 font-body text-sm" placeholder="Tafuta kulingana na mada au tarehe..." type="text"/>
+</div>
+<div class="flex bg-surface-container-high p-1 rounded-lg self-end sm:self-auto">
+<button class="bg-surface-container-lowest px-4 py-1.5 rounded-md shadow-sm">
+<span class="material-symbols-outlined text-lg align-middle" data-icon="grid_view">grid_view</span>
+</button>
+<button class="px-4 py-1.5 rounded-md text-outline">
+<span class="material-symbols-outlined text-lg align-middle" data-icon="reorder">reorder</span>
+</button>
+</div>
+</div>
+<!-- History Feed -->
+<div class="space-y-4">
+<!-- Date Group Marker -->
+<div class="flex items-center gap-4 py-2">
+<span class="text-xs font-bold text-outline uppercase tracking-widest whitespace-nowrap">Leo - 24 Oktoba</span>
+<div class="h-[1px] w-full bg-outline-variant/20"></div>
+</div>
+<!-- History Card 1 (Web) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-x-1 transition-transform cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Ushauri wa Mbolea ya Mahindi</h4>
+<span class="text-[10px] text-outline font-bold uppercase tracking-wider">Web Chat</span>
+</div>
+</div>
+<span class="text-xs text-outline">10:45 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">
+                            Nilikuwa nakuuliza kuhusu kiwango cha mbolea ya DAP kinachohitajika kwa hekta moja ya mahindi katika udongo wa kichanga...
+                        </p>
+<div class="flex gap-2">
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold">UDONGO</span>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold">MAHINDI</span>
+</div>
+</div>
+<!-- Date Group Marker -->
+<div class="flex items-center gap-4 py-2">
+<span class="text-xs font-bold text-outline uppercase tracking-widest whitespace-nowrap">Jana - 23 Oktoba</span>
+<div class="h-[1px] w-full bg-outline-variant/20"></div>
+</div>
+<!-- History Card 2 (SMS - Single entry shown in feed) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-x-1 transition-transform cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined" data-icon="sms">sms</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Kudhibiti Wadudu wa Nyanya</h4>
+<span class="text-[10px] text-outline font-bold uppercase tracking-wider">Kupitia SMS</span>
+</div>
+</div>
+<span class="text-xs text-outline">04:20 PM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">
+                            Mvua imeanza kunyesha sana, ninaona madoa meusi kwenye majani ya nyanya yangu. Nifanye nini kuzuia ukungu?
+                        </p>
+<div class="flex gap-2">
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold">DHURURA</span>
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold">WADUDU</span>
+</div>
+</div>
+<!-- History Card 3 (Web) -->
+<div class="bg-surface-container-lowest p-6 rounded-xl editorial-shadow hover:translate-x-1 transition-transform cursor-pointer group">
+<div class="flex justify-between items-start mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed">
+<span class="material-symbols-outlined" data-icon="cloud">cloud</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-on-surface group-hover:text-primary transition-colors">Tabiri za Hali ya Hewa - Iringa</h4>
+<span class="text-[10px] text-outline font-bold uppercase tracking-wider">Web Chat</span>
+</div>
+</div>
+<span class="text-xs text-outline">08:15 AM</span>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-4 line-clamp-2">
+                            Je, kuna uwezekano wa mvua za vuli kuanza wiki hii? Nataka kuanza kutayarisha shamba langu...
+                        </p>
+<div class="flex gap-2">
+<span class="bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold">HALI YA HEWA</span>
+</div>
+</div>
+<!-- Load More Action -->
+<button class="w-full py-4 border-2 border-dashed border-outline-variant/30 rounded-xl text-outline font-bold text-sm hover:border-primary/40 hover:text-primary transition-all">
+                        Pakia Mazungumzo ya Zamani
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full flex flex-col items-center space-y-4 bg-[#1B4332] dark:bg-slate-950 full-width py-12 text-white">
+<span class="text-white font-bold font-headline text-xl">AgriAdvisory</span>
+<div class="flex gap-8 text-xs font-['Public_Sans']">
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Masharti</a>
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Faragha</a>
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Msaada</a>
+</div>
+<p class="font-['Public_Sans'] text-xs opacity-60">© 2024 AgriAdvisory. Haki zote zimehifadhiwa.</p>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-4 pb-4 pt-2 bg-[#f8f9fa]/80 dark:bg-slate-900/80 backdrop-blur-md rounded-t-3xl shadow-[0_-8px_24px_rgba(25,28,29,0.06)] border-t border-[#c1c8c2]/20">
+<div class="flex flex-col items-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="home">home</span>
+<span class="font-['Public_Sans'] text-[10px] font-bold">Nyumbani</span>
+</div>
+<div class="flex flex-col items-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="smart_toy">smart_toy</span>
+<span class="font-['Public_Sans'] text-[10px] font-bold">Soga ya AI</span>
+</div>
+<div class="flex flex-col items-center bg-[#8bfe32] dark:bg-emerald-900 text-[#367200] dark:text-emerald-100 rounded-2xl px-6 py-2 scale-110">
+<span class="material-symbols-outlined text-xl" data-icon="history" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="font-['Public_Sans'] text-[10px] font-bold">Historia</span>
+</div>
+<div class="flex flex-col items-center text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-xl" data-icon="person">person</span>
+<span class="font-['Public_Sans'] text-[10px] font-bold">Wasifu</span>
+</div>
+</nav>
+</body></html>

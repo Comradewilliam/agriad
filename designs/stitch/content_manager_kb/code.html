@@ -1,0 +1,355 @@
+<!DOCTYPE html><html class="light" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Content Manager | The Grounded Editorial</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#367200",
+              "tertiary": "#3e1e03",
+              "surface-container-high": "#e7e8e9",
+              "inverse-on-surface": "#f0f1f2",
+              "secondary-fixed-dim": "#70e000",
+              "on-primary-container": "#76b394",
+              "background": "#f8f9fa",
+              "outline": "#717973",
+              "surface-tint": "#2c694e",
+              "surface-variant": "#e1e3e4",
+              "on-error-container": "#93000a",
+              "secondary-fixed": "#8bfe32",
+              "on-tertiary": "#ffffff",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d9dadb",
+              "surface-container-low": "#f3f4f5",
+              "on-background": "#191c1d",
+              "on-tertiary-fixed": "#301400",
+              "error": "#ba1a1a",
+              "primary-container": "#00452e",
+              "error-container": "#ffdad6",
+              "on-primary": "#ffffff",
+              "surface-container-highest": "#e1e3e4",
+              "tertiary-fixed": "#ffdcc5",
+              "on-secondary-fixed": "#0b2000",
+              "inverse-surface": "#2e3132",
+              "secondary": "#326b00",
+              "on-primary-fixed-variant": "#0e5138",
+              "on-secondary-fixed-variant": "#245100",
+              "secondary-container": "#8bfe32",
+              "primary": "#002d1c",
+              "outline-variant": "#c1c8c2",
+              "on-surface-variant": "#414844",
+              "surface-bright": "#f8f9fa",
+              "on-tertiary-container": "#d19b75",
+              "on-primary-fixed": "#002114",
+              "on-tertiary-fixed-variant": "#653d1e",
+              "surface": "#f8f9fa",
+              "primary-fixed": "#b1f0ce",
+              "tertiary-fixed-dim": "#f4bb92",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#95d4b3",
+              "on-surface": "#191c1d",
+              "surface-container": "#edeeef",
+              "primary-fixed-dim": "#95d4b3",
+              "tertiary-container": "#583315"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .tonal-shift-no-border {
+        border: none !important;
+      }
+      body {
+        background-color: #f8f9fa;
+        color: #191c1d;
+      }
+    </style>
+</head>
+<body class="font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 h-16 bg-[#f8f9fa] dark:bg-zinc-950 flex items-center justify-between px-6 w-full max-w-screen-2xl mx-auto tonal-shift-no-border">
+<div class="flex items-center gap-4">
+<span class="font-manrope font-bold tracking-tight text-xl font-extrabold text-[#1B4332] dark:text-emerald-500" style="">AgriAdvisory</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 items-center">
+<a class="text-zinc-500 hover:text-zinc-800 transition-colors font-medium cursor-pointer" style="">Dashboard</a>
+<a class="text-zinc-500 hover:text-zinc-800 transition-colors font-medium cursor-pointer" style="">Directory</a>
+<a class="text-[#1B4332] border-b-2 border-[#1B4332] font-bold cursor-pointer" style="">Content Manager</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-emerald-50/50 rounded-full transition-colors cursor-pointer active:opacity-80" style="">
+<span class="material-symbols-outlined text-zinc-600" style="">notifications</span>
+</button>
+<button class="p-2 hover:bg-emerald-50/50 rounded-full transition-colors cursor-pointer active:opacity-80" style="">
+<span class="material-symbols-outlined text-zinc-600" style="">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Officer Mode) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-64 bg-[#f3f4f5] dark:bg-zinc-900/50 flex-col h-full py-20 px-4 z-40">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-bold text-[#1B4332] font-headline" style="">Agronomist Portal</h2>
+<p class="text-xs text-zinc-500 font-medium" style="">Officer Mode</p>
+</div>
+<nav class="flex-grow space-y-1">
+<div class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 hover:bg-zinc-200/50 rounded-xl hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="">dashboard</span>
+<span class="font-medium text-sm" style="">Dashboard</span>
+</div>
+<div class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 hover:bg-zinc-200/50 rounded-xl hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="">groups</span>
+<span class="font-medium text-sm" style="">Farmer Directory</span>
+</div>
+<div class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 hover:bg-zinc-200/50 rounded-xl hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="">cloud_sync</span>
+<span class="font-medium text-sm" style="">Weather Advisory</span>
+</div>
+<div class="group flex items-center gap-3 px-4 py-3 mb-1 bg-emerald-100/50 text-[#1B4332] font-bold rounded-xl hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="">edit_note</span>
+<span class="text-sm" style="">Content Manager</span>
+</div>
+<div class="group flex items-center gap-3 px-4 py-3 mb-1 text-zinc-600 hover:bg-zinc-200/50 rounded-xl hover:translate-x-1 transition-all cursor-pointer">
+<span class="material-symbols-outlined" style="">history_edu</span>
+<span class="font-medium text-sm" style="">Audit Logs</span>
+</div>
+</nav>
+<div class="pt-4 border-t border-zinc-200/50">
+<button class="w-full bg-gradient-to-r from-primary to-primary-container text-white py-3 rounded-full font-bold text-sm shadow-lg hover:opacity-90 transition-opacity" style="">
+                New Advisory
+            </button>
+<div class="mt-4 space-y-1">
+<div class="group flex items-center gap-3 px-4 py-2 text-zinc-500 hover:text-zinc-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-xl" style="">settings</span>
+<span class="text-sm" style="">Settings</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:ml-64 pt-24 pb-20 px-6 max-w-7xl mx-auto">
+<!-- Header & Search -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl font-headline font-extrabold text-primary tracking-tight mb-2" style="">Knowledge Base</h1>
+<p class="text-on-surface-variant max-w-xl" style="">Curate, edit, and publish verified agricultural practices for local farmers across the region.</p>
+</div>
+<div class="relative w-full md:w-96">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline" style="">search</span>
+<input class="w-full pl-12 pr-4 py-3 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all text-sm" placeholder="Search articles or gov materials..." type="text">
+</div>
+</div>
+<!-- Editor Interface Layout -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+<!-- Left: Article List (The Repository) -->
+<div class="xl:col-span-4 space-y-4">
+<div class="flex items-center justify-between px-2 mb-2">
+<h3 class="font-bold text-primary flex items-center gap-2" style="">
+<span class="material-symbols-outlined text-lg" style="">folder_open</span>
+                        Recent Articles
+                    </h3>
+<span class="text-xs font-bold text-on-secondary-container bg-secondary-container px-2 py-1 rounded-full uppercase tracking-tighter" style="">14 Published</span>
+</div>
+<!-- Article Cards (Asymmetric Tonal Layering) -->
+<div class="space-y-3">
+<div class="p-5 bg-surface-container-lowest rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.02)] border-l-4 border-primary cursor-pointer hover:translate-y-[-2px] transition-transform">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded uppercase" style="">Maize</span>
+<span class="text-[10px] text-zinc-400" style="">2h ago</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1" style="">Mvua za Mapema: Planting Guide 2026</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2" style="">Detailed guide on nitrogen management during the first three weeks of the season...</p>
+</div>
+<div class="p-5 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-tertiary bg-tertiary-fixed px-2 py-0.5 rounded uppercase" style="">Soil Health</span>
+<span class="text-[10px] text-zinc-400" style="">Yesterday</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1" style="">Sustainable pH Management</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2" style="">Leveraging organic compost and lime to stabilize acidic soil in Western regions...</p>
+</div>
+<div class="p-5 bg-surface-container-low rounded-xl cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-2">
+<span class="text-[10px] font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded uppercase" style="">Pests</span>
+<span class="text-[10px] text-zinc-400" style="">3 days ago</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1" style="">Fall Armyworm Detection</h4>
+<p class="text-xs text-on-surface-variant line-clamp-2" style="">Identifying early-stage larvae without specialized lab equipment...</p>
+</div>
+</div>
+<button class="w-full py-4 bg-surface-container-low rounded-xl text-primary font-bold text-sm hover:bg-surface-container-high transition-colors flex items-center justify-center gap-2" style="">
+<span class="material-symbols-outlined" style="">add_circle</span>
+                    Create New Draft
+                </button>
+</div>
+<!-- Right: The Editor (Functional Core) -->
+<div class="xl:col-span-8 bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden border border-surface-variant/30">
+<!-- Editor Toolbar -->
+<div class="bg-surface-container-high px-6 py-4 flex items-center justify-between border-b border-surface-variant">
+<div class="flex items-center gap-4">
+<div class="flex gap-1">
+<button class="p-2 hover:bg-surface-container-highest rounded text-on-surface-variant" style=""><span class="material-symbols-outlined text-xl" style="">format_bold</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded text-on-surface-variant" style=""><span class="material-symbols-outlined text-xl" style="">format_italic</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded text-on-surface-variant" style=""><span class="material-symbols-outlined text-xl" style="">format_list_bulleted</span></button>
+<button class="p-2 hover:bg-surface-container-highest rounded text-on-surface-variant" style=""><span class="material-symbols-outlined text-xl" style="">link</span></button>
+</div>
+<div class="h-6 w-px bg-outline-variant/40"></div>
+<button class="flex items-center gap-2 text-xs font-bold text-primary hover:underline" style="">
+<span class="material-symbols-outlined text-sm" style="">history</span>
+                            View Version History
+                        </button>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest" style="">Draft Saved</span>
+<div class="flex gap-2">
+<button class="px-4 py-2 text-primary font-bold text-sm rounded-lg hover:bg-primary-fixed/30 transition-colors" style="">Preview</button>
+<button class="px-6 py-2 bg-primary text-white font-bold text-sm rounded-lg hover:opacity-90 shadow-md" style="">Publish Changes</button>
+</div>
+</div>
+</div>
+<!-- Editor Canvas -->
+<div class="p-8">
+<!-- Taxonomy & Metadata -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 p-6 bg-surface-container-low rounded-xl">
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block" style="">Region</label>
+<select class="w-full bg-white border-none rounded-lg text-sm focus:ring-primary/20">
+<option>Central Highlands</option>
+<option>Coastal Region</option>
+<option>Lake Victoria Basin</option>
+<option>Northern Arid Lands</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block" style="">Season</label>
+<select class="w-full bg-white border-none rounded-lg text-sm focus:ring-primary/20">
+<option>Long Rains (Machi-Mei)</option>
+<option>Short Rains (Oktoba-Desemba)</option>
+<option>Dry Season (Januari-Februari)</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest block" style="">Primary Crop</label>
+<select class="w-full bg-white border-none rounded-lg text-sm focus:ring-primary/20">
+<option>Maize (Mahindi)</option>
+<option>Beans (Maharage)</option>
+<option>Coffee (Kahawa)</option>
+<option>Tea (Chai)</option>
+</select>
+</div>
+</div>
+<!-- Title -->
+<input class="w-full border-none p-0 text-3xl font-headline font-extrabold text-primary focus:ring-0 mb-6" placeholder="Mvua za Mapema: Planting Guide 2026" type="text" value="Mvua za Mapema: Planting Guide 2024">
+<!-- Content Body (The "Form-Heavy" Editor) -->
+<div class="prose prose-emerald max-w-none">
+<textarea class="w-full h-96 border-none p-0 focus:ring-0 text-on-surface leading-relaxed text-lg" placeholder="Start writing your advisory text here. Use Kiswahili for technical guidance to ensure clarity for local farmers.">Utangulizi:
+Msimu wa mvua za mapema unatarajiwa kuanza katika wiki ya pili ya mwezi Machi. Hii ni fursa adhimu kwa wakulima wa nyanda za juu kuanza maandalizi ya mashamba.
+
+Hatua za Kufuata:
+1. Upimaji wa Udongo: Hakikisha udongo wako una kiwango cha pH kati ya 6.0 na 7.0.
+2. Uchaguzi wa Mbegu: Tumia mbegu zilizoidhinishwa na KEPHIS zinazostahimili ukame wa muda mfupi.
+3. Mbolea: Tumia mbolea ya DAP wakati wa kupanda na CAN kwa kukuzia wiki nne baadaye.
+
+Kumbuka: 
+Upandaji wa mapema hupunguza hatari ya mashambulizi ya wadudu kama viwavi jeshi.
+                        </textarea>
+</div>
+<!-- Tags -->
+<div class="mt-8 pt-8 border-t border-surface-variant flex flex-wrap gap-2">
+<span class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-fixed text-primary font-bold text-xs rounded-full" style="">
+                            #MvuaMapema
+                            <span class="material-symbols-outlined text-sm cursor-pointer" style="">close</span>
+</span>
+<span class="flex items-center gap-1.5 px-3 py-1.5 bg-primary-fixed text-primary font-bold text-xs rounded-full" style="">
+                            #KilimoBora
+                            <span class="material-symbols-outlined text-sm cursor-pointer" style="">close</span>
+</span>
+<span class="flex items-center gap-1.5 px-3 py-1.5 bg-tertiary-fixed text-tertiary font-bold text-xs rounded-full" style="">
+                            #SoilCare
+                            <span class="material-symbols-outlined text-sm cursor-pointer" style="">close</span>
+</span>
+<button class="px-3 py-1.5 border border-dashed border-outline-variant text-outline font-bold text-xs rounded-full hover:border-primary hover:text-primary transition-all flex items-center gap-1" style="">
+<span class="material-symbols-outlined text-sm" style="">add</span> Add Tag
+                        </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Section: Version History & Collaboration -->
+<div class="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-8">
+<section class="bg-surface-container-low p-8 rounded-2xl">
+<h3 class="font-headline font-bold text-xl text-primary mb-6 flex items-center gap-2" style="">
+<span class="material-symbols-outlined" style="">history</span>
+                    Recent Edits &amp; Versions
+                </h3>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-primary font-bold" style="">JD</div>
+<div>
+<p class="text-sm font-bold text-on-surface" style="">Dr. Jane Doe <span class="text-xs font-normal text-on-surface-variant ml-2" style="">Updated the Fertilizer section</span></p>
+<p class="text-xs text-zinc-500 mt-1" style="">Version 1.4 • Today, 10:24 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-4 opacity-70">
+<div class="w-10 h-10 rounded-full bg-zinc-200 flex items-center justify-center text-zinc-600 font-bold" style="">AK</div>
+<div>
+<p class="text-sm font-bold text-on-surface" style="">Admin Kefa <span class="text-xs font-normal text-on-surface-variant ml-2" style="">Initial Draft created</span></p>
+<p class="text-xs text-zinc-500 mt-1" style="">Version 1.0 • Feb 12, 2024</p>
+</div>
+</div>
+</div>
+</section>
+<section class="bg-primary p-8 rounded-2xl text-white relative overflow-hidden">
+<div class="relative z-10">
+<h3 class="font-headline font-bold text-xl mb-4" style="">Government Materials Sync</h3>
+<p class="text-primary-fixed text-sm mb-6 max-w-sm" style="">Automatically pull the latest agricultural guidelines from the Ministry of Agriculture portal.</p>
+<button class="px-6 py-3 bg-secondary-container text-on-secondary-container font-bold rounded-full hover:scale-105 transition-transform flex items-center gap-2" style="">
+<span class="material-symbols-outlined" style="">sync</span>
+                        Run Sync Now
+                    </button>
+</div>
+<!-- Abstract Texture Overlay -->
+<div class="absolute right-0 bottom-0 w-48 h-48 bg-white/5 rounded-full -mr-12 -mb-12 blur-3xl"></div>
+<div class="absolute left-1/2 top-0 w-32 h-32 bg-secondary-fixed/10 rounded-full blur-2xl"></div>
+</section>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-white/80 dark:bg-zinc-900/80 backdrop-blur-xl shadow-[0_-8px_24px_rgba(25,28,29,0.06)] rounded-t-[2rem]">
+<div class="flex flex-col items-center justify-center text-zinc-400 p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="">home_max</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="">wb_sunny</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">Weather</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-gradient-to-br from-[#002d1c] to-[#00452e] text-white rounded-2xl p-3 shadow-lg -translate-y-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="">edit_note</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">Manager</span>
+</div>
+<div class="flex flex-col items-center justify-center text-zinc-400 p-2 active:scale-95 duration-150">
+<span class="material-symbols-outlined" style="">history</span>
+<span class="text-[10px] font-public-sans font-bold uppercase tracking-widest mt-1" style="">History</span>
+</div>
+</nav>
+</body></html>

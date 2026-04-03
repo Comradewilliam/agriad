@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Public+Sans:wght@400;500;600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Public Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#ffdcc5",
+              "surface-bright": "#f8f9fa",
+              "surface-variant": "#e1e3e4",
+              "on-surface-variant": "#414844",
+              "inverse-surface": "#2e3132",
+              "surface-tint": "#2c694e",
+              "surface-container-high": "#e7e8e9",
+              "surface": "#f8f9fa",
+              "on-tertiary-container": "#d19b75",
+              "on-primary-container": "#76b394",
+              "error": "#ba1a1a",
+              "secondary-container": "#8bfe32",
+              "primary-container": "#00452e",
+              "on-secondary-fixed-variant": "#245100",
+              "on-secondary-container": "#367200",
+              "inverse-on-surface": "#f0f1f2",
+              "primary": "#002d1c",
+              "on-primary": "#ffffff",
+              "primary-fixed-dim": "#95d4b3",
+              "surface-dim": "#d9dadb",
+              "error-container": "#ffdad6",
+              "on-error-container": "#93000a",
+              "on-background": "#191c1d",
+              "on-secondary-fixed": "#0b2000",
+              "background": "#f8f9fa",
+              "on-tertiary-fixed": "#301400",
+              "secondary": "#326b00",
+              "secondary-fixed-dim": "#70e000",
+              "outline-variant": "#c1c8c2",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed-dim": "#f4bb92",
+              "surface-container-highest": "#e1e3e4",
+              "surface-container": "#edeeef",
+              "tertiary": "#3e1e03",
+              "on-surface": "#191c1d",
+              "on-tertiary-fixed-variant": "#653d1e",
+              "tertiary-container": "#583315",
+              "on-primary-fixed": "#002114",
+              "surface-container-low": "#f3f4f5",
+              "on-tertiary": "#ffffff",
+              "inverse-primary": "#95d4b3",
+              "outline": "#717973",
+              "on-primary-fixed-variant": "#0e5138",
+              "on-error": "#ffffff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed": "#8bfe32",
+              "primary-fixed": "#b1f0ce"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Public Sans"],
+              "label": ["Public Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface text-on-background min-h-screen flex flex-col">
+<!-- Suppression of Nav Shell: Page intent is Login/Linear focus -->
+<main class="flex-grow flex items-center justify-center p-6 md:p-12 relative overflow-hidden">
+<!-- Background Decorative Elements -->
+<div class="absolute top-0 right-0 -translate-y-1/2 translate-x-1/4 w-[600px] h-[600px] rounded-full bg-primary-container/5 blur-3xl"></div>
+<div class="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/4 w-[400px] h-[400px] rounded-full bg-secondary-container/10 blur-3xl"></div>
+<div class="max-w-6xl w-full grid grid-cols-1 lg:grid-cols-2 items-center gap-16 relative z-10">
+<!-- Left Side: Editorial Branding & Vision -->
+<div class="hidden lg:flex flex-col space-y-8">
+<div class="space-y-4">
+<span class="text-secondary font-bold tracking-widest text-xs uppercase bg-secondary-container/30 px-3 py-1 rounded-full">Officer Portal</span>
+<h1 class="text-6xl font-black text-primary leading-tight tracking-tighter">
+                        Empowering the <br/>
+<span class="text-secondary">Digital Agronomist.</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-md leading-relaxed">
+                        Access specialized tools for crop monitoring, advisory management, and real-time field data analysis. 
+                    </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-surface-container-low p-6 rounded-xl space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">analytics</span>
+<h3 class="font-bold text-primary">Data Audit</h3>
+<p class="text-xs text-on-surface-variant">Analyze regional yield trends with pinpoint accuracy.</p>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl space-y-3">
+<span class="material-symbols-outlined text-primary text-3xl">forum</span>
+<h3 class="font-bold text-primary">Global Chat</h3>
+<p class="text-xs text-on-surface-variant">Direct communication lines with farmers in the field.</p>
+</div>
+</div>
+<!-- Featured Image Card (Asymmetric) -->
+<div class="relative w-full h-64 rounded-3xl overflow-hidden shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="Modern high-tech agricultural laboratory with focused scientists analyzing soil samples under soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIGc-K4QJ3xN2rVnuKwDtW31ILUAmcXpzaGVttPmzrgipNijmHjAV1MUgy3iYNQF15RgvfDER5Oy6pbtfM_FGV6esGXB8JiFel4COUlDrSQF4vLRiE9HTYwtId7YuIjf1asOi2026N_X8x3-NeVMid1NZclCEoi8Cz7x4X32LLbU2KUbHbveg9cdyvV4YVAjWhwCL0RnO6NI6OIDx9gCRUYZxwf0X3aQSyIWasRw99Wb7QQ1H7LIZwxG6NaxR5wx1U2vaWQG5296s"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-8">
+<p class="text-white text-sm italic font-light">"Translating complex agricultural data into actionable growth."</p>
+</div>
+</div>
+</div>
+<!-- Right Side: Login Form (The Content Layer) -->
+<div class="flex justify-center lg:justify-end">
+<div class="w-full max-w-md bg-surface-container-lowest p-8 md:p-12 rounded-[2rem] shadow-[0_8px_24px_rgba(25,28,29,0.06)] flex flex-col space-y-8">
+<div class="text-center lg:text-left space-y-2">
+<div class="text-3xl font-black text-primary flex items-center justify-center lg:justify-start gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">eco</span>
+                            AgriAdvisory
+                        </div>
+<h2 class="text-xl font-bold text-on-surface">Officer Login</h2>
+<p class="text-sm text-on-surface-variant">Secure access to the management dashboard.</p>
+</div>
+<form class="space-y-6">
+<div class="space-y-2">
+<label class="text-xs font-bold text-on-surface-variant ml-1 uppercase tracking-wider">Email Address</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">mail</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-outline text-on-surface" placeholder="officer@agriadvisory.go" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-xs font-bold text-on-surface-variant uppercase tracking-wider">Password</label>
+<a class="text-xs font-bold text-secondary hover:underline" href="#">Forgot?</a>
+</div>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">lock</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-high border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all placeholder:text-outline text-on-surface" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<div class="flex items-center space-x-2 px-1">
+<input class="w-4 h-4 rounded border-outline-variant text-secondary focus:ring-secondary" id="remember" type="checkbox"/>
+<label class="text-sm text-on-surface-variant" for="remember">Keep me logged in</label>
+</div>
+<button class="w-full py-4 bg-gradient-to-r from-primary to-primary-container text-on-primary font-bold rounded-full shadow-lg hover:shadow-xl transition-all active:scale-[0.98] flex items-center justify-center gap-2" type="button">
+                            Log In
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</form>
+<div class="pt-4 border-t border-outline-variant/10">
+<p class="text-center text-xs text-on-surface-variant leading-relaxed">
+                            Authorized personnel only. All access attempts and activity are logged for security purposes.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer: Shared Component Execution -->
+<footer class="bg-[#1B4332] dark:bg-slate-950 text-white font-['Public_Sans'] text-xs full-width py-12 w-full flex flex-col items-center space-y-4">
+<div class="flex space-x-8">
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="opacity-80 hover:opacity-100 transition-opacity" href="#">Support Center</a>
+</div>
+<div class="text-white font-bold text-sm tracking-tight">AgriAdvisory</div>
+<p class="opacity-80">© 2024 AgriAdvisory. Haki zote zimehifadhiwa.</p>
+</footer>
+</body></html>

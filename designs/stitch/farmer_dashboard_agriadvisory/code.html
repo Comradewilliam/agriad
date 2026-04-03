@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="light" lang="sw"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriAdvisory System - Dashboard ya Mkulima</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Public+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "brand": "#1B4332",
+                        "on-secondary-container": "#1B4332",
+                        "tertiary": "#3e1e03",
+                        "surface-container-high": "#e7e8e9",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed-dim": "#70e000",
+                        "on-primary-container": "#76b394",
+                        "background": "#f8f9fa",
+                        "outline": "#717973",
+                        "surface-tint": "#1B4332",
+                        "surface-variant": "#e1e3e4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#8bfe32",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-container-low": "#f3f4f5",
+                        "on-background": "#191c1d",
+                        "on-tertiary-fixed": "#301400",
+                        "error": "#ba1a1a",
+                        "primary-container": "#1B4332",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "surface-container-highest": "#e1e3e4",
+                        "tertiary-fixed": "#ffdcc5",
+                        "on-secondary-fixed": "#0b2000",
+                        "inverse-surface": "#2e3132",
+                        "secondary": "#326b00",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "on-secondary-fixed-variant": "#245100",
+                        "secondary-container": "#8bfe32",
+                        "primary": "#1B4332",
+                        "outline-variant": "#c1c8c2",
+                        "on-surface-variant": "#414844",
+                        "surface-bright": "#f8f9fa",
+                        "on-tertiary-container": "#d19b75",
+                        "on-primary-fixed": "#002114",
+                        "on-tertiary-fixed-variant": "#653d1e",
+                        "surface": "#f8f9fa",
+                        "primary-fixed": "#b1f0ce",
+                        "tertiary-fixed-dim": "#f4bb92",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#95d4b3",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#edeeef",
+                        "primary-fixed-dim": "#95d4b3",
+                        "tertiary-container": "#583315"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    },
+                    borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+                },
+            },
+        }
+    </script>
+<style>
+        .tonal-shift-no-border { background-color: #f3f4f5; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 h-16 bg-white/80 backdrop-blur-md border-b border-zinc-100">
+<div class="flex items-center justify-between px-6 w-full max-w-screen-2xl mx-auto h-full">
+<div class="font-headline font-extrabold tracking-tight text-xl text-brand">
+                AgriAdvisory System
+            </div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="font-public-sans text-sm font-semibold text-brand border-b-2 border-brand cursor-pointer" href="#">Dashboard</a>
+<a class="font-public-sans text-sm font-medium text-zinc-500 hover:text-brand cursor-pointer transition-colors" href="#">Saraka ya Wakulima</a>
+<a class="font-public-sans text-sm font-medium text-zinc-500 hover:text-brand cursor-pointer transition-colors" href="#">Utabiri wa Hali ya Hewa</a>
+</nav>
+<div class="flex items-center gap-3 text-brand">
+<span class="material-symbols-outlined cursor-pointer hover:bg-zinc-100 p-2 rounded-full transition-colors" data-icon="swap_horiz">swap_horiz</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-zinc-100 p-2 rounded-full transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:bg-zinc-100 p-2 rounded-full transition-colors" data-icon="account_circle">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-screen-2xl mx-auto flex flex-col gap-10">
+<!-- Hero Section: Greeting & Weather Alert -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+<div class="lg:col-span-7 flex flex-col gap-3">
+<h1 class="font-headline text-5xl font-extrabold text-brand tracking-tight leading-tight">Habari, Mkulima Juma.</h1>
+<p class="text-on-surface-variant text-xl max-w-xl">Karibu tena kwenye dashboard yako. Mazao yako yanaonyesha maendeleo mazuri wiki hii.</p>
+</div>
+<div class="lg:col-span-5">
+<div class="bg-brand text-white p-8 rounded-[2.5rem] shadow-xl relative overflow-hidden group border border-brand">
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-6">
+<div class="p-2 bg-white/10 rounded-xl backdrop-blur-sm">
+<span class="material-symbols-outlined text-secondary-fixed text-2xl" data-icon="warning">warning</span>
+</div>
+<span class="font-headline font-bold text-sm uppercase tracking-widest text-secondary-fixed">Tahadhari ya Hali ya Hewa</span>
+</div>
+<h3 class="text-2xl font-extrabold mb-3">Mvua inatarajiwa Kakonko</h3>
+<p class="text-white/80 font-medium leading-relaxed">Mvua za wastani zinatarajiwa kuanzia saa 14:00 leo. Hakikisha mifumo yako ya mifereji imezibuliwa.</p>
+</div>
+<!-- Decorative background element -->
+<div class="absolute -right-12 -bottom-12 opacity-10 rotate-12 transition-transform group-hover:scale-110 duration-700">
+<span class="material-symbols-outlined text-[240px]" data-icon="cloud_sync">cloud_sync</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Main Content -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Quick Actions -->
+<div class="flex flex-col gap-4">
+<h2 class="font-headline text-2xl font-bold px-2">Hatua za Haraka</h2>
+<div class="bg-surface-container-low p-6 rounded-[2rem] flex flex-col gap-3">
+<button class="w-full bg-brand text-white py-5 px-6 rounded-2xl flex items-center justify-between group hover:shadow-lg transition-all active:scale-[0.98]">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="forum">forum</span>
+<span class="font-bold">Uliza Mtaalamu (AI)</span>
+</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+<button class="w-full bg-secondary-container text-on-secondary-container py-5 px-6 rounded-2xl flex items-center justify-between group hover:shadow-md transition-all active:scale-[0.98]">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-bold">Angalia Kumbukumbu</span>
+</span>
+<span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Crop Status -->
+<div class="md:col-span-2 flex flex-col gap-4">
+<div class="flex items-center justify-between px-2">
+<h2 class="font-headline text-2xl font-bold">Hali ya Mazao</h2>
+<button class="text-brand font-bold text-sm hover:underline flex items-center gap-1">
+                        Simamia Mazao <span class="material-symbols-outlined text-sm">settings</span>
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<!-- Maize Card -->
+<div class="bg-white p-7 rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-zinc-100 flex flex-col gap-6 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="bg-primary-fixed/30 p-4 rounded-2xl text-brand group-hover:bg-brand group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="potted_plant">potted_plant</span>
+</div>
+<span class="bg-emerald-100 text-emerald-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">Inastawi</span>
+</div>
+<div>
+<h4 class="text-2xl font-extrabold text-brand">Mahindi</h4>
+<p class="text-on-surface-variant text-sm mt-1">Mavuno yanategemewa baada ya siku 42</p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-extrabold text-brand/60 uppercase tracking-tighter">
+<span>Hatua ya Ukuaji</span>
+<span>65%</span>
+</div>
+<div class="w-full bg-zinc-100 h-3 rounded-full overflow-hidden">
+<div class="bg-secondary-fixed-dim h-full w-[65%] rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Cassava Card -->
+<div class="bg-white p-7 rounded-[2rem] shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-zinc-100 flex flex-col gap-6 group hover:shadow-md transition-shadow">
+<div class="flex justify-between items-start">
+<div class="bg-tertiary-fixed/30 p-4 rounded-2xl text-tertiary group-hover:bg-tertiary group-hover:text-white transition-colors">
+<span class="material-symbols-outlined" data-icon="grass">grass</span>
+</div>
+<span class="bg-orange-100 text-orange-800 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider">Zingatia</span>
+</div>
+<div>
+<h4 class="text-2xl font-extrabold text-brand">Muhogo</h4>
+<p class="text-on-surface-variant text-sm mt-1">Inashauriwa kupima pH ya udongo</p>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between text-xs font-extrabold text-brand/60 uppercase tracking-tighter">
+<span>Ukomavu</span>
+<span>88%</span>
+</div>
+<div class="w-full bg-zinc-100 h-3 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full w-[88%] rounded-full"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Advice -->
+<div class="lg:col-span-2 flex flex-col gap-4">
+<h2 class="font-headline text-2xl font-bold px-2">Ushauri wa Karibuni</h2>
+<div class="bg-white rounded-[2.5rem] overflow-hidden shadow-[0_4px_20px_rgba(0,0,0,0.04)] border border-zinc-100 flex flex-col md:flex-row h-full">
+<div class="md:w-5/12 relative min-h-[240px]">
+<img alt="Mtaalamu wa kilimo akichunguza majani" class="absolute inset-0 w-full h-full object-cover" data-alt="close-up of farmer hands examining green crop leaves with sunlight filtering through leaves in a professional editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChX2eAlHYllWXdNk0nnjB49PRx1PgH2Ifvt5bbn53TT_ginJ01BWHNe4rA9kg4ACfIAR3VWn0mQ7Teb00TNlSiOW-LOPYLTrWE0NhvVg3DKgrZrEgEbpzeQROXf_GJiLli_E_g1Av0kBDbp0nWvckhquTG2rYSBMBtEJnNAwJdAOyII8Y_7vDGnJUfD__IWo0ewnqaXbuCz8AE67jsuRpgJy3LaiL2lrdMcpljrtF5ZX2l3Z02mVQaqz0tXLfY0ol--jC6caddd_8"/>
+</div>
+<div class="md:w-7/12 p-8 flex flex-col justify-center gap-4">
+<div class="flex items-center gap-2 text-tertiary font-bold text-xs uppercase tracking-[0.2em]">
+<span class="material-symbols-outlined text-sm" data-icon="verified">verified</span>
+                            Chaguo la Mtaalamu
+                        </div>
+<h3 class="text-2xl font-extrabold text-brand leading-tight">Kuboresha Nitrojeni ya Udongo kwa Majira ya Mvua</h3>
+<p class="text-on-surface-variant leading-relaxed">Kulingana na kipimo chako cha hivi karibuni cha udongo huko Kakonko, tunapendekeza kuongeza matandazo ya kikaboni kwa 15%...</p>
+<button class="text-brand font-bold flex items-center gap-2 mt-4 hover:gap-3 transition-all w-fit">
+                            Soma Ushauri Kamili <span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Official Notices -->
+<div class="flex flex-col gap-4">
+<h2 class="font-headline text-2xl font-bold px-2">Taarifa Rasmi</h2>
+<div class="bg-surface-container-high p-8 rounded-[2.5rem] flex flex-col gap-6">
+<div class="flex gap-5 items-start">
+<div class="bg-white p-3 rounded-2xl shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-brand" data-icon="edit_note">edit_note</span>
+</div>
+<div>
+<p class="font-extrabold text-brand">Ruzuku ya Mbegu ya Wilaya</p>
+<p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Maombi ya mbegu mpya za mahindi chotara sasa yako wazi katika ofisi ya kata.</p>
+<span class="text-[10px] font-bold text-brand/40 mt-3 block uppercase tracking-wider">Saa 2 zilizopita</span>
+</div>
+</div>
+<div class="h-px bg-brand/10"></div>
+<div class="flex gap-5 items-start">
+<div class="bg-white p-3 rounded-2xl shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-brand" data-icon="campaign">campaign</span>
+</div>
+<div>
+<p class="font-extrabold text-brand">Kampeni ya Chanjo</p>
+<p class="text-sm text-on-surface-variant mt-1 leading-relaxed">Chanjo ya mifugo dhidi ya FMD imepangwa kufanyika Jumatatu ijayo katika eneo lenu.</p>
+<span class="text-[10px] font-bold text-brand/40 mt-3 block uppercase tracking-wider">Jana</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-6 pb-6 pt-3 bg-white/95 backdrop-blur-xl border-t border-zinc-100">
+<a class="flex flex-col items-center justify-center bg-brand text-white rounded-2xl p-3 shadow-lg -translate-y-2 active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="home_max">home_max</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Nyumbani</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 p-2 hover:text-brand transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="wb_sunny">wb_sunny</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Hali Hewa</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 p-2 hover:text-brand transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="smart_toy">smart_toy</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Mtaalamu</span>
+</a>
+<a class="flex flex-col items-center justify-center text-zinc-400 p-2 hover:text-brand transition-all active:scale-95 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="text-[10px] font-bold uppercase tracking-widest mt-1">Kumbukumbu</span>
+</a>
+</nav>
+<!-- Floating Action Button Contextual -->
+<div class="fixed bottom-28 right-6 md:bottom-10 md:right-10 z-40">
+<button class="bg-secondary-container text-on-secondary-container p-5 rounded-3xl shadow-2xl hover:scale-110 active:scale-95 transition-all flex items-center gap-3 border-2 border-white">
+<span class="material-symbols-outlined font-bold" data-icon="add">add</span>
+<span class="font-bold pr-2 hidden sm:inline">Ongeza Taarifa</span>
+</button>
+</div>
+</body></html>

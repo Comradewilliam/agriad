@@ -1,0 +1,379 @@
+# AgriAdvisory — Comprehensive TO-DO List
+
+> Derived from: [prd.md](file:///y:/projects/DEV/agriadvisory/prd.md) · [SDD.md](file:///y:/projects/DEV/agriadvisory/SDD.md) · [TSD.md](file:///y:/projects/DEV/agriadvisory/TSD.md) · [ward.md](file:///y:/projects/DEV/agriadvisory/ward.md) · [designs/](file:///y:/projects/DEV/agriadvisory/designs)
+
+---
+
+## Document Analysis Summary
+
+| Document | Key Content |
+|----------|-------------|
+| **PRD** | 3 user roles (Farmer, Officer, Admin), 8 functional areas, ~150 farmers / 15 officers / 15K SMS per day |
+| **SDD** | 14 screens (6 farmer, 5 officer, 5 admin + landing), mobile-first card-based UI, green + earth-brown theme |
+| **TSD** | Django + DRF, PostgreSQL, Celery + Redis, Africa's Talking, OpenWeather, HTML + Bootstrap, Nginx + Gunicorn |
+| **ward.md** | 13 wards, ~30 villages in Kakonko District (Kigoma Region) — seed data |
+| **designs/** | 14 screen mockups in `stitch/` covering all major interfaces |
+
+> [!IMPORTANT]
+> No code exists yet — this is a **greenfield** project. All items below need to be built from scratch.
+
+---
+
+## Phase 1 — Project Setup & Infrastructure
+
+- [ ] Initialize Django project (`agriadvisory`)
+- [ ] Create Django apps: `core`, `farmers`, `officers`, `admin_panel`, `advisory`, `weather`, `messaging`, `tickets`, `ussd`, `audit`
+- [ ] Configure PostgreSQL database connection
+- [ ] Install & configure Celery + Redis for background jobs
+- [ ] Install & configure Django REST Framework
+- [ ] Set up Africa's Talking SDK (SMS + USSD)
+- [ ] Set up OpenWeather API client
+- [ ] Configure static files & Bootstrap for templates
+- [ ] Set up internationalization (i18n) for Kiswahili + English
+- [ ] Create base HTML templates (layout, nav, footer)
+- [ ] Configure environment variables (`.env`) for API keys & secrets
+- [ ] Set up Git repository & `.gitignore`
+
+---
+
+## Phase 2 — Database Models & Seed Data
+
+### Core Models
+- [ ] **Ward** model — name, district reference
+- [ ] **Village** model — name, FK → Ward
+- [ ] **Crop** model — name, description
+- [ ] **FarmSize** model / choices — predefined farm size options
+
+### User Models
+- [ ] **Farmer** model — full name, phone, ward (FK), village (FK), crops (M2M), farm size, GPS location, notes, language preference, created/updated timestamps
+- [ ] **Officer** model — name, email, phone, working ward (FK), working villages (M2M), status, created/updated timestamps
+- [ ] **Admin** model — extends Django superuser
+
+### Interaction Models
+- [ ] **Conversation** model — farmer (FK), channel (SMS/Web/USSD), date, memory scope
+- [ ] **Message** model — conversation (FK), sender type, content, timestamp, is_ai_response
+- [ ] **Ticket** model — farmer (FK), question, assigned officer (FK nullable), status (open/assigned/resolved), created/resolved timestamps
+- [ ] **KnowledgeArticle** model — title, content, crop (FK), language, source, created_by (officer FK), timestamps
+- [ ] **WeatherAlert** model — farmer (FK), alert type, message, weather data, sent timestamp
+- [ ] **WeatherRule** model — crop (FK), weather condition, threshold, message template
+- [ ] **BroadcastMessage** model — officer (FK), content, target filters (JSON), sent timestamp, recipient count
+- [ ] **OTP** model — phone number, code, created_at, expires_at, is_used
+- [ ] **AuditLog** model — user, action type, details (JSON), timestamp, IP
+
+### Seed Data
+- [ ] Load 13 wards from [ward.md](file:///y:/projects/DEV/agriadvisory/ward.md)
+- [ ] Load ~30 villages linked to their wards
+- [ ] Load common crops for Kakonko District
+- [ ] Load farm size options
+- [ ] Create initial superadmin account
+
+---
+
+## Phase 3 — Authentication System
+
+### Farmer Auth (Phone OTP)
+- [ ] OTP generation & storage logic (10-min expiry)
+- [ ] OTP sending via Africa's Talking SMS
+- [ ] OTP verification endpoint
+- [ ] Farmer session management (remember device)
+- [ ] OTP resend / recovery flow
+
+### Officer/Admin Auth (Email + Password)
+- [ ] Officer login view & template (per [officer_login design](file:///y:/projects/DEV/agriadvisory/designs/stitch/officer_login))
+- [ ] Password reset flow
+- [ ] Session management & role-based access control middleware
+- [ ] Admin login (Django superuser)
+
+---
+
+## Phase 4 — Farmer Web Interface
+
+> Reference designs in `designs/stitch/`
+
+### Landing Page
+- [ ] Public landing page (per [terra_firma design](file:///y:/projects/DEV/agriadvisory/designs/stitch/terra_firma))
+- [ ] Bilingual content (Kiswahili + English)
+- [ ] Call-to-action for registration & login
+
+### Farmer Login Screen
+- [ ] Phone number input + OTP request (per [farmer_login design](file:///y:/projects/DEV/agriadvisory/designs/stitch/farmer_login_agriadvisory))
+- [ ] OTP input & verification
+- [ ] Language toggle (Kiswahili/English)
+
+### Farmer Registration Screen
+- [ ] Registration form with all fields (per [farmer_registration design](file:///y:/projects/DEV/agriadvisory/designs/stitch/farmer_registration))
+  - [ ] Full name, phone number
+  - [ ] Ward dropdown → Village dropdown (cascading)
+  - [ ] Crop multi-select (max 3) + main crop if > 1
+  - [ ] Farm size selection
+  - [ ] GPS location capture (optional, web)
+- [ ] OTP verification after registration
+- [ ] Profile save & redirect to dashboard
+
+### Farmer Dashboard
+- [ ] Dashboard layout (per [farmer_dashboard design](file:///y:/projects/DEV/agriadvisory/designs/stitch/farmer_dashboard_agriadvisory))
+  - [ ] Welcome header with farmer name
+  - [ ] "Ask BwanaShamba AI" button
+  - [ ] Weather alert card
+  - [ ] Recent advice card
+  - [ ] Notifications panel
+  - [ ] Quick actions: Ask Question, View History, Update Profile
+- [ ] Mobile-first, card-based responsive design
+- [ ] Large buttons for low-literacy users
+
+### Farmer Profile Screen
+- [ ] View/edit farmer profile (per [farmer_directory design](file:///y:/projects/DEV/agriadvisory/designs/stitch/farmer_directory_agriadvisory))
+  - [ ] Editable: crops, main crop, farm size, ward, village
+  - [ ] Save & audit log
+
+### AI Chat Screen (Kiswahili)
+- [ ] Chat interface (per [ai_chat_kiswahili design](file:///y:/projects/DEV/agriadvisory/designs/stitch/ai_chat_kiswahili))
+  - [ ] Message bubbles (farmer vs. AI)
+  - [ ] Text input + send button
+  - [ ] "AI is typing…" indicator
+  - [ ] Same-day conversation memory
+  - [ ] Auto-ticket creation on AI fallback
+  - [ ] Kiswahili responses by default
+
+### Advisory History Screen
+- [ ] Past conversations list (per [advisory_history design](file:///y:/projects/DEV/agriadvisory/designs/stitch/advisory_history_kiswahili))
+  - [ ] Chat cards (all SMS Q&A grouped under "SMS Messages")
+  - [ ] Date filter
+  - [ ] Search
+  - [ ] View conversation details
+
+---
+
+## Phase 5 — AI Advisory Engine (BwanaShamba)
+
+### Knowledge Base (RAG)
+- [ ] Knowledge base indexing service (ingest articles into searchable store)
+- [ ] Embedding generation for knowledge articles
+- [ ] Vector similarity search for question matching
+- [ ] Government agriculture materials ingestion
+
+### AI Response Pipeline
+- [ ] Question intent detection
+- [ ] Knowledge base search + context retrieval
+- [ ] LLM integration (OpenAI / OpenRouter) with:
+  - [ ] Farmer context injection (crop, ward, season, farm size)
+  - [ ] Kiswahili response generation
+  - [ ] Confidence scoring
+- [ ] Response validation (agricultural content only)
+- [ ] Non-agricultural question rejection with officer referral message
+- [ ] Same-day conversation memory (web chat)
+
+### Ticket Fallback
+- [ ] Auto-ticket creation when AI confidence is low
+- [ ] Farmer notification: "Question forwarded to officer [NAME] at [PHONE]"
+- [ ] Broadcast ticket to all district officers
+- [ ] Officer ticket pickup & assignment
+- [ ] Officer response delivery to farmer (SMS + web)
+
+---
+
+## Phase 6 — USSD Integration
+
+- [ ] Africa's Talking USSD callback endpoint
+- [ ] USSD menu flow:
+  - [ ] Main menu: Register / Ask Advice / Weather Alerts / Help
+  - [ ] Registration flow (3–4 steps max)
+  - [ ] Question submission flow
+  - [ ] Weather alert check
+  - [ ] Contact/help info display
+- [ ] Kiswahili USSD text
+- [ ] Session handling
+- [ ] Error states (no network, timeout)
+
+---
+
+## Phase 7 — SMS Integration
+
+### Two-Way SMS
+- [ ] Africa's Talking SMS callback endpoint (inbound)
+- [ ] Inbound SMS → AI pipeline routing
+- [ ] Outbound SMS sending service (via Celery)
+- [ ] SMS response formatting (concise, Kiswahili)
+- [ ] SMS delivery status tracking
+
+### Bulk SMS
+- [ ] Batch SMS sending via Celery for:
+  - [ ] Weather alerts
+  - [ ] Officer broadcast messages
+  - [ ] System notifications
+
+---
+
+## Phase 8 — Officer Dashboard
+
+### Officer Login
+- [ ] Login page (per [officer_login design](file:///y:/projects/DEV/agriadvisory/designs/stitch/officer_login))
+
+### Officer Dashboard
+- [ ] Dashboard layout (per [officer_dashboard design](file:///y:/projects/DEV/agriadvisory/designs/stitch/officer_dashboard_agriadvisory))
+  - [ ] Widgets: total farmers, farmers in ward, open tickets, messages sent, weather alerts sent
+  - [ ] Quick actions section
+  - [ ] Recent tickets feed
+  - [ ] Farmer activity feed
+
+### Farmer Directory & Profiles
+- [ ] Farmer list with search & filters (per [farmer_directory_profiles design](file:///y:/projects/DEV/agriadvisory/designs/stitch/farmer_directory_profiles))
+  - [ ] Filter by: crop, ward, village, farm size
+  - [ ] Profile view with question history
+  - [ ] Send message button per farmer
+
+### Messaging & Alerts Center
+- [ ] Targeted messaging interface (per [messaging_alerts design](file:///y:/projects/DEV/agriadvisory/designs/stitch/messaging_alerts_center))
+  - [ ] Message textarea
+  - [ ] Target filters: crop, ward, village, farm size
+  - [ ] Individual farmer targeting
+  - [ ] Send via SMS (Celery task)
+  - [ ] Message history log
+
+### Content Manager (Knowledge Base)
+- [ ] Knowledge base CRUD (per [content_manager design](file:///y:/projects/DEV/agriadvisory/designs/stitch/content_manager_kb))
+  - [ ] Article list with search
+  - [ ] Add / edit / delete articles
+  - [ ] Crop tagging
+  - [ ] Language tagging (Kiswahili / English)
+  - [ ] Fields: title, content, crop, source, language
+
+### Ticket Management
+- [ ] View open tickets (broadcast to all officers)
+- [ ] Pick up / assign ticket to self
+- [ ] View ticket details (farmer info, question, AI attempt)
+- [ ] Respond to farmer (queued SMS reply)
+- [ ] Mark ticket as resolved
+
+### Season Visit Calendar *(from PRD §7.2)*
+- [ ] Plan season visit calendar
+- [ ] Record visit details & farmer progress
+- [ ] View working area (assigned wards/villages)
+
+---
+
+## Phase 9 — Admin Dashboard
+
+### Admin Dashboard
+- [ ] Dashboard layout
+  - [ ] Widgets: total farmers, total officers, SMS usage, AI requests, active alerts
+  - [ ] System activity feed
+  - [ ] Quick admin actions
+  - [ ] Alerts overview
+
+### Officer Management
+- [ ] Officer CRUD (per [officer_management design](file:///y:/projects/DEV/agriadvisory/designs/stitch/officer_management_admin))
+  - [ ] Officer table with search
+  - [ ] Add / edit / delete officers
+  - [ ] Assign ward & villages
+  - [ ] Set status (active/inactive)
+  - [ ] Fields: name, email, phone, ward, status
+
+### Landing Page Content Management
+- [ ] Admin-editable landing page content
+- [ ] Bilingual content management
+
+### Audit Logs & Reports
+- [ ] Audit log viewer (per [audit_logs design](file:///y:/projects/DEV/agriadvisory/designs/stitch/audit_logs_reports_updated_nav))
+  - [ ] Logs: SMS sent, AI answers, officer replies, profile edits, login activity, ticket creation/resolution
+  - [ ] Filters: date range, user type, action type
+  - [ ] Export / report generation
+
+### System Settings
+- [ ] OTP expiry time configuration
+- [ ] AI confidence threshold
+- [ ] Default language setting
+- [ ] Ticket auto-escalation rules
+
+### Weather Rule Configuration
+- [ ] Weather rule CRUD
+  - [ ] Crop selector
+  - [ ] Weather condition selector (rain, drought, wind, heat, humidity, frost, storms)
+  - [ ] Threshold input
+  - [ ] Message template editor
+  - [ ] Example: "If rainfall < 20mm AND crop = maize → send irrigation alert"
+
+### View All Officers & Farmers
+- [ ] District-wide officer list
+- [ ] District-wide farmer list
+- [ ] View all officer visit calendars & records
+
+---
+
+## Phase 10 — Weather Alert System
+
+- [ ] OpenWeather API integration service
+- [ ] Periodic weather data fetching (Celery beat)
+- [ ] Weather data storage in database
+- [ ] Rule engine: match weather data against `WeatherRule` per farmer location/crop
+- [ ] Alert generation & deduplication
+- [ ] Alert delivery via SMS (Celery task)
+- [ ] Alert logging in audit trail
+- [ ] Weather card data for farmer dashboard
+
+---
+
+## Phase 11 — Audit & Logging System
+
+- [ ] Audit middleware / decorator for auto-logging
+- [ ] Log types:
+  - [ ] SMS sent (inbound & outbound)
+  - [ ] AI answers generated
+  - [ ] Officer approvals / responses
+  - [ ] Profile edits (farmer, officer)
+  - [ ] Login attempts (success & failure)
+  - [ ] Ticket creation & resolution
+- [ ] Log query API for admin dashboard
+- [ ] Log retention & cleanup policy
+
+---
+
+## Phase 12 — Deployment & Infrastructure
+
+- [ ] Production settings (`settings/production.py`)
+- [ ] Gunicorn configuration
+- [ ] Nginx reverse proxy config
+- [ ] DigitalOcean VPS provisioning (2GB RAM, 1 vCPU, 50GB)
+- [ ] PostgreSQL production setup
+- [ ] Redis production setup
+- [ ] Celery worker & beat daemon setup
+- [ ] SSL certificate (Let's Encrypt)
+- [ ] Domain configuration
+- [ ] Static files collection & serving
+- [ ] Environment variable management
+- [ ] Backup strategy (database + media)
+- [ ] Monitoring & alerting setup
+
+---
+
+## Cross-Cutting Concerns
+
+- [ ] **Internationalization**: All farmer-facing text in Kiswahili + English with toggle
+- [ ] **Responsive Design**: Mobile-first for farmers, desktop for officers/admin
+- [ ] **Error States**: No network, SMS failed, AI not confident, officer unavailable
+- [ ] **Empty States**: No history, no alerts, no farmers, no tickets
+- [ ] **Success States**: Registration success, message sent, alert created, profile updated
+- [ ] **Design System**: Green primary, earth-brown secondary, large rounded buttons, clear sans-serif typography, agriculture icons
+- [ ] **Security**: CSRF protection, input sanitization, rate limiting OTP, role-based access
+- [ ] **Performance**: Celery for async operations, database indexing, query optimization
+
+---
+
+## Task Count Summary
+
+| Phase | Tasks |
+|-------|-------|
+| 1. Project Setup | 12 |
+| 2. Database & Seed Data | 20 |
+| 3. Authentication | 9 |
+| 4. Farmer Web Interface | 27 |
+| 5. AI Advisory Engine | 14 |
+| 6. USSD Integration | 8 |
+| 7. SMS Integration | 7 |
+| 8. Officer Dashboard | 24 |
+| 9. Admin Dashboard | 18 |
+| 10. Weather Alerts | 8 |
+| 11. Audit & Logging | 10 |
+| 12. Deployment | 13 |
+| Cross-Cutting | 8 |
+| **Total** | **~178 tasks** |
