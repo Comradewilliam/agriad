@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}Historia ya Ushauri - AgriAdvisory{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+    .text-off-primary { color: #002d1c; }
+    .bg-off-primary { background-color: #002d1c; }
+    .text-off-secondary { color: #326b00; }
+    .bg-off-secondary { background-color: #8bfe32; }
+    
+    .history-card {
+        background-color: #ffffff;
+        border-radius: 1.5rem;
+        padding: 1.75rem;
+        border: 1px solid transparent;
+        box-shadow: 0 4px 20px rgba(25, 28, 29, 0.04);
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    .history-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 12px 30px rgba(25, 28, 29, 0.08);
+        border-color: rgba(0, 45, 28, 0.1);
+    }
+    
+    .icon-box-history {
+        width: 48px; height: 48px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        flex-shrink: 0;
+    }
+    .bg-web-icon { background-color: #b1f0ce; color: #002d1c; }
+    .bg-sms-icon { background-color: #8bfe32; color: #1D3500; }
+    
+    .stat-box {
+        background-color: #f3f4f5;
+        border-radius: 1.5rem;
+        padding: 2rem;
+    }
+    .stat-pill {
+        background-color: #ffffff;
+        border-radius: 1rem;
+        padding: 1rem;
+        text-align: center;
+        flex: 1;
+    }
+    
+    .search-bar-custom {
+        background-color: #ffffff;
+        border: none;
+        border-radius: 1rem;
+        padding: 0.75rem 1.25rem 0.75rem 3rem;
+        width: 100%;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    }
+    .search-icon-pos {
+        position: absolute; left: 1.25rem; top: 50%; transform: translateY(-50%);
+        color: #717973;
+    }
+    
+    .tag-history {
+        background-color: #f3f4f5;
+        color: #414844;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        font-size: 10px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+    
+    .sms-group-card {
+        background-color: #8bfe32;
+        color: #1B4332;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+        border: none;
+    }
+    .sms-group-card .decor-icon {
+        position: absolute;
+        right: -1rem; bottom: -1rem;
+        font-size: 8rem;
+        opacity: 0.1;
+        transform: rotate(12deg);
+    }
+</style>
+
+<div class="row align-items-center mb-5 mt-4">
+    <div class="col-lg-8">
+        <h1 class="display-4 fw-bolder text-off-primary mb-2" style="font-family: 'Manrope', sans-serif;">Historia ya Ushauri</h1>
+        <p class="text-muted fs-5 mb-0" style="max-width: 650px;">Pitia kumbukumbu zako zote za ushauri wa kilimo. Hapa utapata mazungumzo yako ya kidijitali na yale uliyotuma kupitia SMS.</p>
+    </div>
+    <div class="col-lg-4 text-end d-none d-lg-block">
+        <a href="{% url 'farmer_dashboard' %}" class="btn btn-light rounded-pill px-4 fw-bold shadow-sm"><i class="bi bi-arrow-left me-2"></i> Rudi Dashboard</a>
+    </div>
+</div>
+
+<div class="row g-5 mb-5">
+    <!-- Left Sidebar: Stats and SMS Summary -->
+    <div class="col-lg-4 d-flex flex-column gap-4">
+        <!-- SMS Highlights -->
+        <div class="sms-group-card shadow-sm hover-lift cursor-pointer">
+            <div class="position-relative z-3">
+                <div class="d-flex align-items-center mb-3">
+                    <i class="bi bi-chat-dots-fill fs-2 me-3"></i>
+                    <h4 class="fw-bold mb-0">Soga za SMS</h4>
+                </div>
+                <p class="mb-4 small fw-medium text-dark opacity-75">Maswali yote uliyotuma kupitia ujumbe mfupi wa simu yamekusanywa hapa kwa urahisi.</p>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-white bg-opacity-40 text-dark px-3 py-2 rounded-pill small fw-bold">UJUMBE {{ conversations|length }}</span>
+                    <span class="fw-bold small text-dark">Fungua &rarr;</span>
+                </div>
+            </div>
+            <i class="bi bi-phone-vibrate-fill decor-icon"></i>
+        </div>
+
+        <!-- Monthly Stats -->
+        <div class="stat-box">
+            <h5 class="fw-bold text-off-primary mb-4">Muhtasari wa Mwezi</h5>
+            <div class="d-flex gap-3">
+                <div class="stat-pill shadow-sm">
+                    <span class="text-uppercase small fw-bold text-muted mb-1 d-block" style="font-size: 10px; letter-spacing: 1px;">WEB CHAT</span>
+                    <h3 class="fw-black mb-0 text-off-primary">12</h3>
+                </div>
+                <div class="stat-pill shadow-sm">
+                    <span class="text-uppercase small fw-bold text-muted mb-1 d-block" style="font-size: 10px; letter-spacing: 1px;">SMS CHAT</span>
+                    <h3 class="fw-black mb-0 text-off-secondary">08</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Tags (Static Mockup) -->
+        <div class="ms-1">
+            <h6 class="text-uppercase small fw-bold text-muted mb-3" style="font-size: 11px; letter-spacing: 1px;">Aina ya Mazao</h6>
+            <div class="d-flex flex-wrap gap-2">
+                <span class="badge bg-off-primary text-white rounded-pill px-4 py-2 fw-bold small hover-lift cursor-pointer">Mahindi</span>
+                <span class="badge bg-white text-muted border rounded-pill px-4 py-2 fw-bold small hover-lift cursor-pointer">Maharagwe</span>
+                <span class="badge bg-white text-muted border rounded-pill px-4 py-2 fw-bold small hover-lift cursor-pointer">Mchele</span>
+                <span class="badge bg-white text-muted border rounded-pill px-4 py-2 fw-bold small hover-lift cursor-pointer">Nyanya</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: History List -->
+    <div class="col-lg-8">
+        <!-- Search and Actions Bar -->
+        <div class="p-3 bg-light rounded-4 d-flex flex-column flex-md-row gap-3 align-items-center mb-5">
+            <div class="position-relative flex-grow-1 w-100">
+                <i class="bi bi-search search-icon-pos"></i>
+                <input type="text" class="search-bar-custom" placeholder="Tafuta kulingana na mada au tarehe...">
+            </div>
+            <div class="bg-white p-1 rounded-3 d-flex shadow-sm">
+                <button class="btn btn-sm btn-white active px-3"><i class="bi bi-grid-fill"></i></button>
+                <button class="btn btn-sm btn-light px-3 text-muted"><i class="bi bi-list"></i></button>
+            </div>
+        </div>
+
+        <!-- Conversations Loop -->
+        <div class="d-flex flex-column gap-4">
+            {% if conversations %}
+                <!-- Date Group -->
+                <div class="d-flex align-items-center gap-3 py-2 ms-2">
+                    <span class="text-uppercase small fw-bold text-muted" style="font-size: 11px; letter-spacing: 1px; white-space: nowrap;">MAZUNGUMZO YA KARIBUNI</span>
+                    <hr class="w-100 opacity-10">
+                </div>
+
+                {% for convo in conversations %}
+                    {% if convo.channel == 'web' %}
+                    <a href="{% url 'ai_chat_farmer_thread' convo.id %}" class="text-decoration-none">
+                    {% else %}
+                    <div class="text-decoration-none text-dark">
+                    {% endif %}
+                    <div class="history-card">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="d-flex align-items-center gap-3">
+                                {% if convo.channel == 'sms' %}
+                                    <div class="icon-box-history bg-sms-icon"><i class="bi bi-chat-quote-fill"></i></div>
+                                {% else %}
+                                    <div class="icon-box-history bg-web-icon"><i class="bi bi-robot"></i></div>
+                                {% endif %}
+                                <div>
+                                    <h5 class="fw-bold text-off-primary mb-0" style="font-family: 'Manrope', sans-serif;">Ushauri wa {{ convo.topic|default:"Kilimo" }}</h5>
+                                    <span class="small fw-bold text-muted text-uppercase" style="font-size: 10px; letter-spacing: 0.5px;">
+                                        {% if convo.channel == 'sms' %} Kupitia SMS {% else %} Web Chat {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                            <span class="small text-muted fw-bold">{{ convo.date|date:"h:i A" }}</span>
+                        </div>
+                        <p class="text-muted small mb-4 line-clamp-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;">
+                            {{ convo.messages.last.content|default:"Hakuna ujumbe uliopatikana." }}
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="tag-history">MAZAO</span>
+                            <span class="tag-history">KILIMO</span>
+                        </div>
+                    </div>
+                    {% if convo.channel == 'web' %}
+                    </a>
+                    {% else %}
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% else %}
+                <div class="text-center py-5">
+                    <div class="bg-light d-inline-block rounded-circle p-5 mb-4">
+                        <i class="bi bi-inbox text-muted display-1"></i>
+                    </div>
+                    <h4 class="fw-bold text-muted">Bado huna historia ya ushauri.</h4>
+                    <p class="text-muted mb-4">Anza kuzungumza na BwanaShamba AI sasa!</p>
+                    <a href="{% url 'ai_chat_farmer' %}" class="btn btn-off-primary text-white rounded-pill px-5 py-3 fw-bold shadow">Anza Soga Sasa</a>
+                </div>
+            {% endif %}
+            
+            <button class="btn w-100 py-4 border-2 border-dashed rounded-4 mt-4 text-muted fw-bold hover-lift" style="border-color: #e1e3e4 !important;">
+                Pakia Mazungumzo ya Zamani
+            </button>
+        </div>
+    </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchBar = document.querySelector('.search-bar-custom');
+    const cards = document.querySelectorAll('.history-card');
+
+    searchBar.addEventListener('input', function(e) {
+        const query = e.target.value.toLowerCase();
+        cards.forEach(card => {
+            const text = card.textContent.toLowerCase();
+            if (text.includes(query)) {
+                card.style.display = 'block';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

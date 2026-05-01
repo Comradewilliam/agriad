@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Landing Page CMS" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "Landing Page CMS" %}</h2>
+    <div>
+        <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-outline-secondary me-2">{% trans "Back to Dashboard" %}</a>
+        <a href="{% url 'admin_panel:landing_content_create' %}" class="btn btn-primary">{% trans "Add Content" %}</a>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>{% trans "Section" %}</th>
+                    <th>{% trans "Title" %}</th>
+                    <th>{% trans "Sort Order" %}</th>
+                    <th>{% trans "Active" %}</th>
+                    <th>{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for content in contents %}
+                <tr>
+                    <td>{{ content.get_section_display }}</td>
+                    <td>{{ content.title }}</td>
+                    <td>{{ content.sort_order }}</td>
+                    <td>
+                        {% if content.is_active %}
+                        <i class="bi bi-check-circle-fill text-success"></i>
+                        {% else %}
+                        <i class="bi bi-x-circle-fill text-danger"></i>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <a href="{% url 'admin_panel:landing_content_update' content.id %}" class="btn btn-sm btn-outline-primary me-1">
+                            {% trans "Edit" %}
+                        </a>
+                        <a href="{% url 'admin_panel:landing_content_delete' content.id %}" class="btn btn-sm btn-outline-danger">
+                            {% trans "Delete" %}
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">{% trans "No landing page content found." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

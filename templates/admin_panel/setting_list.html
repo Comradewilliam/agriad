@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "System Settings" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "System Settings" %}</h2>
+    <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-outline-secondary">{% trans "Back to Dashboard" %}</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>{% trans "Key" %}</th>
+                    <th>{% trans "Value" %}</th>
+                    <th>{% trans "Description" %}</th>
+                    <th>{% trans "Actions" %}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for setting in settings %}
+                <tr>
+                    <td><code>{{ setting.key }}</code></td>
+                    <td>{{ setting.value }}</td>
+                    <td class="text-muted">{{ setting.description|truncatewords:10 }}</td>
+                    <td>
+                        <a href="{% url 'admin_panel:setting_update' setting.id %}" class="btn btn-sm btn-outline-primary">
+                            {% trans "Edit" %}
+                        </a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="text-center text-muted">{% trans "No settings configured." %}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

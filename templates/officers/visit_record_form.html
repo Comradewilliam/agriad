@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Record Visit{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Record Field Visit</h1>
+{% if visit %}
+  <div class="alert alert-light border">Planned visit: {{ visit.scheduled_date }} - {{ visit.purpose }}</div>
+{% endif %}
+<form method="post" class="row g-3">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <div>
+    <button class="btn btn-primary" type="submit">Save Record</button>
+    <a class="btn btn-outline-secondary" href="{% url 'officer_visit_calendar' %}">Cancel</a>
+  </div>
+</form>
+{% endblock %}

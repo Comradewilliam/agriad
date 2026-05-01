@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}AgriAdvisory System | {% trans "Ingia" %}{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #fdfdfb;
+    }
+    .auth-container {
+        min-height: calc(100vh - 80px);
+        margin-top: -24px;
+        margin-left: calc(-50vw + 50%);
+        margin-right: calc(-50vw + 50%);
+        width: 100vw;
+        max-width: 100vw;
+    }
+    .hero-side {
+        position: relative;
+        min-height: 400px;
+        overflow: hidden;
+    }
+    @media (min-width: 768px) {
+        .hero-side { min-height: 100%; }
+        .auth-container { display: flex; align-items: stretch; }
+        .hero-col { width: 42%; position: relative; }
+        .form-col { width: 58%; }
+    }
+    .hero-side img {
+        position: absolute; inset: 0;
+        width: 100%; height: 100%;
+        object-fit: cover; z-index: 0;
+    }
+    .hero-gradient {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0, 109, 78, 0.9), rgba(0, 109, 78, 0.2), transparent);
+        z-index: 1;
+    }
+    .hero-content {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 3rem; color: white; z-index: 2;
+    }
+    
+    .login-form-container {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 3rem 1.5rem;
+    }
+    .prefix-input {
+        position: absolute;
+        left: 1rem;
+        top: 50%; border-right: 1px solid #c1c8c2; padding-right: 1rem;
+        transform: translateY(-50%);
+        color: #414844;
+        font-weight: bold;
+    }
+    .phone-input {
+        padding-left: 5rem !important;
+        border: 1px solid #c1c8c2;
+        border-radius: 1rem;
+        transition: all 0.2s;
+    }
+    .phone-input:focus {
+        border-color: #006d4e;
+        box-shadow: 0 0 0 4px rgba(0, 109, 78, 0.05);
+    }
+    .btn-login {
+        background-color: #006d4e;
+        color: white; border-radius: 1rem; padding: 1rem;
+        font-weight: bold; border: none; box-shadow: 0 10px 20px rgba(0, 109, 78, 0.2);
+    }
+    .btn-login:hover {
+        background-color: #005a41; transform: translateY(-1px);
+    }
+    .btn-register {
+        background-color: #b8f397;
+        color: #1D3500; border-radius: 1rem; padding: 1rem; border: 1px solid rgba(184, 243, 151, 0.5);
+        font-weight: bold;
+    }
+    
+    .ussd-box {
+        background-color: #f3f4f5;
+        border: 1px solid rgba(193, 200, 194, 0.3);
+        border-radius: 1.5rem; padding: 1.5rem;
+    }
+    .custom-icon-box {
+        background: rgba(0, 109, 78, 0.1);
+        color: #006d4e; padding: 0.75rem; border-radius: 0.75rem;
+    }
+</style>
+
+<div class="auth-container d-flex flex-column flex-md-row">
+    <!-- Visual / Image Column -->
+    <div class="hero-col hero-side">
+        <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuBT1fxDwwP8FpsBwbYm0DDZeklnfQW7eoAh7ja0EmEsos0fo17vQ3GqXG1H49ykfH4n1sl6EVi-K94kqw1c1eaxATWGp-rsJqcJvUAruse1maAELyX5nRMMNm7PnbwBo-9iWVL6VquLJUTkXSDjWPI5Kbt9l46gRabQiOR4SSeq8iC_lKLP2ylXRajrP73XcBlMd2nFgWBfD8Oo_oP04lb0V2WSuQBekZjhQ1F6mxXIEf_a4bLyOlSzNZVF368PWqIHJgnRN7YGwBk" alt="Maize Farm">
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <span class="badge mb-3 py-2 px-3 border border-light text-uppercase tracking-widest text-white fw-bold" style="background: rgba(184, 243, 151, 0.2); backdrop-filter: blur(8px); letter-spacing: 0.1em; color: #8bfe32 !important;">AgriAdvisory</span>
+            <h1 class="display-5 fw-bold mb-3" style="line-height: 1.1; font-family: 'Manrope', sans-serif;">Kilimo chenye tija huanza hapa.</h1>
+            <p class="fs-5 text-white opacity-75 mb-0" style="font-weight: 300;">Pata ushauri wa kitaalamu, soko la uhakika, na utabiri wa hali ya hewa moja kwa moja kwenye simu yako.</p>
+        </div>
+    </div>
+
+    <!-- Functional / Form Column -->
+    <div class="form-col d-flex flex-column align-items-center justify-content-center pt-4 pb-5">
+        <div class="login-form-container w-100">
+            <h2 class="display-6 fw-bold mb-2" style="color: #191c1d; font-family: 'Manrope', sans-serif;">Karibu Tena</h2>
+            <p class="text-muted fs-5 mb-5">Ingia kwa kutumia namba yako ya simu kuanza.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="mb-4 position-relative">
+                    <label class="form-label fw-bold small text-muted ms-1">Namba ya Simu</label>
+                    <div class="position-absolute prefix-input">+255</div>
+                    <input type="text" name="phone" class="form-control form-control-lg phone-input" placeholder="712 345 678" required autofocus>
+                </div>
+                
+                <button type="submit" class="btn btn-login w-100 fs-5 mb-4 hover-lift">
+                    Omba Namba ya Siri (OTP)
+                </button>
+            </form>
+
+            <div class="d-flex align-items-center mb-4">
+                <hr class="flex-grow-1">
+                <span class="mx-3 text-muted fw-bold text-uppercase" style="font-size: 11px; letter-spacing: 0.1em;">AU</span>
+                <hr class="flex-grow-1">
+            </div>
+
+            <div class="text-center mb-5">
+                <p class="text-muted mb-3">Je, huna akaunti bado?</p>
+                <a href="{% url 'farmer_register' %}" class="btn btn-register w-100 fs-5 hover-lift d-block text-decoration-none">
+                    Jisajili Sasa (Register)
+                </a>
+            </div>
+
+            <div class="ussd-box d-flex align-items-start gap-3">
+                <div class="custom-icon-box flex-shrink-0">
+                    <i class="bi bi-broadcast-pin fs-2"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-1" style="color: #191c1d;">Huna simu ya kisasa?</h5>
+                    <p class="text-muted small mb-2">Unaweza kupata huduma zetu zote kupitia USSD bila hitaji la internet.</p>
+                    <div class="d-inline-flex align-items-center gap-2 px-3 py-2 bg-white border rounded">
+                        <span class="text-muted fw-bold small text-uppercase">Piga:</span>
+                        <span class="fw-bolder fs-5" style="color: #006d4e; letter-spacing: 0.1em;">*149*01#</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contextual Footer -->
+            <div class="mt-5 pt-4 border-top d-flex flex-wrap gap-4 small fw-bold text-muted justify-content-center">
+                <a href="#" class="text-decoration-none text-muted hover-lift">Vigezo na Masharti</a>
+                <a href="#" class="text-decoration-none text-muted hover-lift">Msaada</a>
+                <a href="#" class="text-decoration-none text-muted hover-lift">Kuhusu AgriAdvisory</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

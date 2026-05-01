@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% if content %}{% trans "Edit Content" %}{% else %}{% trans "Add Content" %}{% endif %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>{% if content %}{% trans "Edit Content" %}{% else %}{% trans "Add Content" %}{% endif %}</h2>
+            <a href="{% url 'admin_panel:landing_content_list' %}" class="btn btn-outline-secondary">{% trans "Back to Content List" %}</a>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-primary">{% trans "Save Content" %}</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Farmer Support History{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-start mb-4">
+  <div>
+    <h1 class="h3 mb-1">{{ farmer.full_name }}</h1>
+    <p class="text-muted mb-0">{{ farmer.phone }} · {{ farmer.ward|default:"No ward" }} · {{ farmer.village|default:"No village" }}</p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'farmer_directory' %}">Back</a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <h2 class="h5">Add Progress Note</h2>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn btn-primary" type="submit">Save Note</button>
+    </form>
+  </div>
+  <div class="col-lg-7">
+    <h2 class="h5">Progress Notes</h2>
+    <div class="list-group mb-4">
+      {% for note in progress_notes %}
+        <div class="list-group-item">
+          <strong>{{ note.created_at|date:"Y-m-d H:i" }} · {{ note.crop|default:"General" }}</strong>
+          <p class="mb-1">{{ note.note }}</p>
+          {% if note.next_action %}<p class="small text-muted mb-0">Next: {{ note.next_action }}</p>{% endif %}
+        </div>
+      {% empty %}
+        <div class="alert alert-info">No progress notes yet.</div>
+      {% endfor %}
+    </div>
+
+    <h2 class="h5">Tickets</h2>
+    <div class="list-group mb-4">
+      {% for ticket in tickets %}
+        <div class="list-group-item">
+          <strong>#{{ ticket.id }} · {{ ticket.status }}</strong>
+          <p class="mb-0">{{ ticket.question|truncatechars:140 }}</p>
+        </div>
+      {% empty %}
+        <div class="alert alert-info">No tickets yet.</div>
+      {% endfor %}
+    </div>
+
+    <h2 class="h5">Visit Records</h2>
+    <div class="list-group mb-4">
+      {% for record in visit_records %}
+        <div class="list-group-item">
+          <strong>{{ record.visit_date }}</strong>
+          <p class="mb-0">{{ record.observations|truncatechars:140 }}</p>
+        </div>
+      {% empty %}
+        <div class="alert alert-info">No visit records yet.</div>
+      {% endfor %}
+    </div>
+
+    <h2 class="h5">Question History</h2>
+    <div class="list-group">
+      {% for conversation in conversations %}
+        <div class="list-group-item">
+          <strong>{{ conversation.date }} · {{ conversation.channel }}</strong>
+          {% for message in conversation.messages.all %}
+            <p class="small mb-1"><strong>{{ message.sender_type }}:</strong> {{ message.content|truncatechars:120 }}</p>
+          {% endfor %}
+        </div>
+      {% empty %}
+        <div class="alert alert-info">No question history yet.</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

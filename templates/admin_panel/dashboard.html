@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Super Admin Dashboard" %} - AgriAdvisory{% endblock %}
+
+{% block content %}
+<div class="row mb-4 align-items-center">
+    <div class="col-md-8">
+        <h2 class="fw-bold text-dark">{% trans "Super Admin Dashboard" %}</h2>
+        <p class="text-muted">{% trans "Overview of district-wide metrics." %}</p>
+    </div>
+    <div class="col-md-4 text-md-end">
+        <a href="{% url 'admin:index' %}" class="btn btn-outline-primary mb-2">
+            <i class="bi bi-gear-fill me-1"></i> {% trans "Django Admin" %}
+        </a>
+    </div>
+</div>
+
+<div class="mb-4">
+    <ul class="nav nav-pills">
+        <li class="nav-item">
+            <a class="nav-link active" href="{% url 'admin_panel:dashboard' %}">{% trans "Overview" %}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_panel:officer_list' %}">{% trans "Officers" %}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_panel:setting_list' %}">{% trans "Settings" %}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin_panel:landing_content_list' %}">{% trans "Landing Page CMS" %}</a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'audit:audit_report' %}">{% trans "Audit Logs" %}</a>
+        </li>
+    </ul>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4 mb-4">
+    <!-- Farmers Metric -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0 border-start border-primary border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase mb-2">{% trans "Total Farmers" %}</h6>
+                <h2 class="mb-0 fw-bold">{{ total_farmers }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Officers Metric -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0 border-start border-success border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase mb-2">{% trans "Total Officers" %}</h6>
+                <h2 class="mb-0 fw-bold">{{ total_officers }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Messages Sent -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0 border-start border-info border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase mb-2">{% trans "Messages Sent" %}</h6>
+                <h2 class="mb-0 fw-bold">{{ messages_sent }}</h2>
+            </div>
+        </div>
+    </div>
+    
+    <!-- AI Answers -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0 border-start border-warning border-4">
+            <div class="card-body">
+                <h6 class="text-muted text-uppercase mb-2">{% trans "AI Answers" %}</h6>
+                <h2 class="mb-0 fw-bold">{{ ai_answers }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4 mb-4">
+    <!-- Tickets -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="bi bi-ticket-detailed text-danger me-2"></i>{% trans "Tickets" %}</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">{% trans "Open Tickets" %}</span>
+                    <span class="badge bg-danger rounded-pill fs-6">{{ open_tickets }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="text-muted">{% trans "Resolved Tickets" %}</span>
+                    <span class="badge bg-success rounded-pill fs-6">{{ resolved_tickets }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Weather Alerts -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="bi bi-cloud-lightning-rain text-primary me-2"></i>{% trans "Weather Alerts" %}</h5>
+            </div>
+            <div class="card-body d-flex flex-column justify-content-center">
+                <div class="text-center">
+                    <h2 class="display-4 fw-bold text-primary mb-0">{{ weather_alerts }}</h2>
+                    <p class="text-muted">{% trans "Alerts sent to farmers" %}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- USSD / SMS Traffic -->
+    <div class="col">
+        <div class="card shadow-sm h-100 border-0">
+            <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+                <h5 class="fw-bold"><i class="bi bi-phone text-secondary me-2"></i>{% trans "Network Traffic" %}</h5>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">{% trans "USSD Sessions" %}</span>
+                    <span class="badge bg-secondary rounded-pill fs-6">{{ ussd_traffic }}</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="text-muted">{% trans "SMS Threads" %}</span>
+                    <span class="badge bg-info rounded-pill fs-6">{{ sms_traffic }}</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center">
+                    <span class="fw-bold">{% trans "Total Conversations" %}</span>
+                    <span class="fw-bold">{{ total_traffic }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

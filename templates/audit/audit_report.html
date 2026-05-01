@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Audit Logs" %}{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>{% trans "Audit Logs" %}</h2>
+    <a href="{% url 'admin_panel:dashboard' %}" class="btn btn-outline-secondary">{% trans "Back to Dashboard" %}</a>
+</div>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form method="get" class="row g-3 align-items-end">
+            <div class="col-md-2">
+                <label class="form-label">{% trans "Start Date" %}</label>
+                <input type="date" name="start_date" class="form-control" value="{{ request.GET.start_date }}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">{% trans "End Date" %}</label>
+                <input type="date" name="end_date" class="form-control" value="{{ request.GET.end_date }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">{% trans "Actor" %}</label>
+                <input type="text" name="actor" class="form-control" placeholder="{% trans 'Search user/actor' %}" value="{{ request.GET.actor }}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">{% trans "Action Type" %}</label>
+                <select name="action_type" class="form-select">
+                    <option value="">{% trans "All Actions" %}</option>
+                    {% for atype in action_types %}
+                        <option value="{{ atype }}" {% if request.GET.action_type == atype %}selected{% endif %}>{{ atype }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-2">
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-search"></i> {% trans "Filter" %}
+                    </button>
+                    <button type="submit" name="export" value="pdf" class="btn btn-success">
+                        <i class="bi bi-file-earmark-pdf"></i> {% trans "Export PDF" %}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover table-striped mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th>{% trans "Timestamp" %}</th>
+                        <th>{% trans "Actor" %}</th>
+                        <th>{% trans "Action Type" %}</th>
+                        <th>{% trans "Details" %}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for log in logs %}
+                    <tr>
+                        <td class="text-nowrap">{{ log.timestamp|date:"Y-m-d H:i:s" }}</td>
+                        <td>
+                            {% if log.user %}
+                                <span class="badge bg-primary">{{ log.user.username }}</span>
+                            {% else %}
+                                <span class="badge bg-secondary">{{ log.actor|default:"System" }}</span>
+                            {% endif %}
+                        </td>
+                        <td><span class="badge bg-info text-dark">{{ log.action_type }}</span></td>
+                        <td><small>{{ log.details.description }}</small></td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="text-center py-4 text-muted">
+                            {% trans "No audit logs match the current filters." %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

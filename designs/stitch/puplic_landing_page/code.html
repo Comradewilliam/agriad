@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AgriAdvisory | The Digital Agronomist</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Public+Sans:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#0b2000",
+                        "on-secondary-fixed-variant": "#245100",
+                        "on-error-container": "#93000a",
+                        "surface-container-low": "#f3f4f5",
+                        "on-error": "#ffffff",
+                        "secondary": "#326b00",
+                        "primary-fixed-dim": "#95d4b3",
+                        "on-secondary-container": "#367200",
+                        "inverse-primary": "#95d4b3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-container": "#00452e",
+                        "outline": "#717973",
+                        "on-surface-variant": "#414844",
+                        "on-tertiary-fixed": "#301400",
+                        "background": "#f8f9fa",
+                        "secondary-container": "#8bfe32",
+                        "tertiary-container": "#583315",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container": "#edeeef",
+                        "secondary-fixed-dim": "#70e000",
+                        "surface-variant": "#e1e3e4",
+                        "secondary-fixed": "#8bfe32",
+                        "primary-fixed": "#b1f0ce",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#002114",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-fixed": "#ffdcc5",
+                        "outline-variant": "#c1c8c2",
+                        "on-surface": "#191c1d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary": "#3e1e03",
+                        "on-primary-container": "#76b394",
+                        "surface-tint": "#2c694e",
+                        "primary": "#002d1c",
+                        "on-tertiary-fixed-variant": "#653d1e",
+                        "surface-bright": "#f8f9fa",
+                        "surface-dim": "#d9dadb",
+                        "on-tertiary-container": "#d19b75",
+                        "surface": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "on-primary-fixed-variant": "#0e5138",
+                        "tertiary-fixed-dim": "#f4bb92"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Public Sans"],
+                        "label": ["Public Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Public Sans', sans-serif; background-color: #f8f9fa; color: #191c1d; }
+        h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .hero-gradient { background: linear-gradient(to bottom, rgba(0, 45, 28, 0.8), rgba(0, 69, 46, 0.4)); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-[#f8f9fa] dark:bg-stone-950 backdrop-blur-md bg-opacity-80">
+<div class="flex justify-between items-center px-8 py-4 max-w-7xl mx-auto">
+<div class="text-2xl font-bold text-[#1B4332] dark:text-[#b1f0ce] tracking-tighter font-['Manrope']">
+                AgriAdvisory
+            </div>
+<nav class="hidden md:flex space-x-8 font-['Manrope'] font-semibold tracking-tight">
+<a class="text-[#191c1d] dark:text-stone-400 opacity-80 hover:text-[#1B4332] dark:hover:text-[#b1f0ce] transition-colors duration-300" href="#">Solutions</a>
+<a class="text-[#191c1d] dark:text-stone-400 opacity-80 hover:text-[#1B4332] dark:hover:text-[#b1f0ce] transition-colors duration-300" href="#">Impact</a>
+<a class="text-[#191c1d] dark:text-stone-400 opacity-80 hover:text-[#1B4332] dark:hover:text-[#b1f0ce] transition-colors duration-300" href="#">Resources</a>
+<a class="text-[#191c1d] dark:text-stone-400 opacity-80 hover:text-[#1B4332] dark:hover:text-[#b1f0ce] transition-colors duration-300" href="#">Pricing</a>
+</nav>
+<div class="flex items-center space-x-6">
+<a class="text-[#191c1d] dark:text-stone-400 opacity-80 font-['Manrope'] font-semibold" href="#">Login</a>
+<button class="bg-[#1B4332] text-white px-6 py-2 rounded-full font-['Manrope'] font-semibold scale-95 active:opacity-80 transition-transform">Get Started</button>
+</div>
+</div>
+</header>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Healthy farm landscape" class="w-full h-full object-cover" data-alt="Lush green panoramic view of terraced hillsides with healthy crops at dawn, soft atmospheric morning mist and golden light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATnl_G7TJ0P8Zre39nJoQex3Rg2OutKTM4Y9KaTDQBuMpqAHLu2Vxdm7yuHZhjbSQYhddhOYpjKwF_pDpEJawmEDkAoHA9CsB3336YhGAFzDLlo2fE-XYx2mFvowCywPH8plhZtOB496CxEalHSyWUpTrVk6d0Z-amho2m53a6TjbKg_X0qav49Y3MXEFs0ep6BzQC_DrFCeC4b12JEyWkisCihbWDjmqWC9Jt6ouCGeMbmMj3KhGd-IJG3KV3E68a4trBMqeRJCw"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-12 items-center">
+<div class="text-white space-y-8">
+<span class="bg-secondary-container text-on-secondary-container px-4 py-1.5 rounded-full text-sm font-semibold tracking-wide uppercase">Digital Agronomist 2.0</span>
+<h1 class="text-6xl md:text-7xl font-extrabold tracking-tighter leading-[1.1]">
+                    Empowering the <br/> <span class="text-primary-fixed">Digital Agronomist</span>
+</h1>
+<p class="text-xl text-primary-fixed/80 max-w-lg leading-relaxed">
+                    Bridging the gap between traditional wisdom and modern precision. Real-time insights delivered to every farm, every day.
+                </p>
+<div class="flex space-x-4 pt-4">
+<button class="bg-secondary-fixed text-on-secondary-fixed px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl transition-all">Join our Network</button>
+<button class="border border-white/30 backdrop-blur-md px-8 py-4 rounded-full font-bold text-lg hover:bg-white/10 transition-all">Watch Impact</button>
+</div>
+</div>
+<!-- Floating Data Cards (Asymmetric) -->
+<div class="relative hidden md:block h-[500px]">
+<div class="absolute top-10 left-10 bg-surface-container-lowest/90 backdrop-blur-md p-6 rounded-xl shadow-2xl border border-white/20 w-64 transform -rotate-3 transition-transform hover:rotate-0">
+<div class="flex items-center space-x-3 mb-4">
+<span class="material-symbols-outlined text-secondary text-4xl" data-icon="trending_up">trending_up</span>
+</div>
+<div class="text-4xl font-bold text-primary tracking-tighter">+34%</div>
+<div class="text-on-surface-variant font-medium">Yield Optimization</div>
+<div class="mt-4 h-1 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="bg-secondary h-full w-[85%]"></div>
+</div>
+</div>
+<div class="absolute bottom-20 right-0 bg-primary-container p-8 rounded-xl shadow-2xl w-72 transform rotate-2 transition-transform hover:rotate-0">
+<div class="text-primary-fixed text-5xl font-bold tracking-tighter mb-2">4,200+</div>
+<div class="text-primary-fixed-dim text-lg leading-tight">Farmers Impacted across 12 Counties</div>
+<div class="mt-6 flex -space-x-3">
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="close-up portrait of a smiling young African farmer wearing a sun hat" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbqM5pJ5P1Ot6_J4vtqO09V5VOBZV9Ubp0XttFp1g1hmLe-4rjdcEIfBWOULkYqGAbroBF4IwMCiH4LhCrl4FgzUBoxnxLlplGshJ19Cldr1AsueF26ZgFwKSpHhh4x1fitseZz4NthnJZ7TprTYzfChMFz7LkNMgc8Qjxr0XGIR_-u41eWnIzqdJKshDAVQgraxpRSaG8Ci3YURwG_Ekid2dqNywFN44FvftXHsua0LNV1KBWtNZlsvW3i7pgeuJSB-61IVuLqdk"/>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="portrait of an older man with weathered skin smiling warmly in a field" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDng_qtfjWngBnWaIKus3joipKzPnKpUOUgta_MP8p3FIvC3PCS1wRK5QhjSED5CkL2MFm0xdXY_oG8oU3sBgziD-UswJNgudwRm04nBpgcywrKQrtrn-_jk92E62uV-3EoXSJT6rA20LYD_LMNuBJ1aeTcWbDzXRZfs8mnJv8mQKCaFcu3nOpHBu7KE86nL-PZeWj7wxIwS3JJvSd6-Ncqj9JK3bUQOPsd3kxweRipau_c_QZMUWpOJZkT-NkUqv2R1lFdWGghhrQ"/>
+<img alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-primary-container" data-alt="professional woman in a field setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDBt0jQkEq2kmN76jlyAcBE0hkdfn9lhIJUJtUEpUivBA7nu8hpZn29rXaGyNAenEJAvTscqcdyIA4oLsk--4s_kDXA_8OiO-SzjLX8GhEE-XwL7VpVElxjwngvntUmPk0_NXfXmcioxt98yJKvHhNPgfqg97rOwxD4VFIe15cJV72Ahw_rUqNkSyvD7a1b1Z3r6Hdg2U8nYSU59SQJaligdAFCimMEG1aSYeIE1hzeRaMRtlCZ0_mZsCDDApkhrsJSalXzG1wDYs"/>
+<div class="w-10 h-10 rounded-full border-2 border-primary-container bg-primary-fixed-dim flex items-center justify-center text-xs font-bold text-primary">+2k</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Pillars -->
+<section class="py-32 px-8 bg-surface">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20 space-y-4">
+<h2 class="text-4xl md:text-5xl font-extrabold text-primary tracking-tight">The Digital Ecosystem</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto text-lg leading-relaxed">Sophisticated tools designed for the terrain, providing actionable intelligence through the simplest interfaces.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-12">
+<!-- Feature 1: AI Advice -->
+<div class="group p-10 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container-lowest hover:shadow-xl">
+<div class="w-16 h-16 bg-primary-fixed flex items-center justify-center rounded-full mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="psychology">psychology</span>
+</div>
+<h3 class="text-2xl font-bold text-primary mb-4">Always-On AI Advice</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Our 24/7 BwanaShamba AI support uses deep learning to diagnose crop pests and suggest tilling strategies based on regional data.</p>
+<a class="inline-flex items-center text-secondary font-bold hover:gap-2 transition-all" href="#">Learn more <span class="material-symbols-outlined ml-2" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Feature 2: SMS Alerts -->
+<div class="group p-10 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container-lowest hover:shadow-xl">
+<div class="w-16 h-16 bg-secondary-fixed flex items-center justify-center rounded-full mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-on-secondary-fixed text-3xl" data-icon="sms">sms</span>
+</div>
+<h3 class="text-2xl font-bold text-primary mb-4">Predictive Weather SMS</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">Localized hyper-accurate weather alerts delivered via USSD and SMS. No internet required for critical flood or drought warnings.</p>
+<a class="inline-flex items-center text-secondary font-bold hover:gap-2 transition-all" href="#">Explore localized data <span class="material-symbols-outlined ml-2" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+<!-- Feature 3: Officer Link -->
+<div class="group p-10 rounded-xl bg-surface-container-low transition-all hover:bg-surface-container-lowest hover:shadow-xl">
+<div class="w-16 h-16 bg-tertiary-fixed flex items-center justify-center rounded-full mb-8 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<h3 class="text-2xl font-bold text-primary mb-4">Direct Officer Link</h3>
+<p class="text-on-surface-variant leading-relaxed mb-6">When AI reaches its limit, we bridge the gap. Instantly connect with local extension officers for on-site validation and human expertise.</p>
+<a class="inline-flex items-center text-secondary font-bold hover:gap-2 transition-all" href="#">Meet the experts <span class="material-symbols-outlined ml-2" data-icon="arrow_forward">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- How it Works -->
+<section class="py-24 px-8 bg-surface-container-low">
+<div class="max-w-7xl mx-auto bg-surface-container-lowest rounded-3xl overflow-hidden shadow-sm flex flex-col md:flex-row">
+<div class="md:w-1/2 p-16 space-y-8">
+<h2 class="text-4xl font-extrabold text-primary tracking-tight">How it Works</h2>
+<div class="space-y-12">
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">1</div>
+<div class="space-y-2">
+<h4 class="text-xl font-bold text-primary">Dial *456#</h4>
+<p class="text-on-surface-variant">Access the platform via any mobile device. No smartphone or data plan required to start.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">2</div>
+<div class="space-y-2">
+<h4 class="text-xl font-bold text-primary">Select Crop Profile</h4>
+<p class="text-on-surface-variant">Register your land size and crop type for personalized advisory cycles.</p>
+</div>
+</div>
+<div class="flex gap-6">
+<div class="flex-shrink-0 w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold">3</div>
+<div class="space-y-2">
+<h4 class="text-xl font-bold text-primary">Receive Advisory</h4>
+<p class="text-on-surface-variant">Get weekly tilling, planting, and harvesting guidance tailored to your local soil.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="md:w-1/2 relative bg-primary overflow-hidden group">
+<img alt="Farmer using basic mobile phone" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Close up of a farmer's hands holding a simple feature phone in a sunlit cornfield, focused on the screen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfjagxTHxpkUV3U-cd-o3KverJrQOh22KtiAOeMyCM7jlzDVbyKn-wxhVt2EXEDFh35Tb0GTxrsWTkES0hxygOABADjI6YoYVcSLnb4OJszpDqGAHgYQuWwDsYw3q9dsjDxIXX9NTDWcCgGfly_mSEBTMW0mRN6UQXxxGDnUMNT95vTO_6hcOnSWB6SndefsUqbseaTcOg98NLOqdp7Dp9nyS9J-1z6YoShHu6HI-NHbXczjfHWFxLxYNrZx18LzJI7Kj-bn8dCHA"/>
+<div class="absolute inset-0 flex items-center justify-center p-12">
+<div class="bg-white/10 backdrop-blur-md border border-white/20 p-8 rounded-2xl text-white">
+<div class="text-sm font-bold uppercase tracking-widest mb-2 opacity-70">Case Study</div>
+<div class="text-2xl font-bold italic">"AgriAdvisory increased my harvest by 4 tons last season. The SMS weather alerts saved my crop."</div>
+<div class="mt-4 flex items-center space-x-3">
+<div class="w-12 h-12 rounded-full bg-secondary-fixed"></div>
+<div>
+<div class="font-bold">Samuel M.</div>
+<div class="text-sm opacity-70">Maize Farmer, Meru</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Call-To-Action (CTA) -->
+<section class="py-32 px-8 bg-surface">
+<div class="max-w-5xl mx-auto text-center space-y-12">
+<h2 class="text-5xl md:text-6xl font-extrabold text-primary tracking-tighter">Ready to optimize your harvest?</h2>
+<div class="flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-[#1B4332] text-white px-12 py-5 rounded-full text-xl font-bold shadow-lg hover:shadow-xl active:scale-95 transition-all">
+                    Join as Farmer
+                </button>
+<button class="border-2 border-[#1B4332] text-[#1B4332] px-12 py-5 rounded-full text-xl font-bold hover:bg-[#1B4332]/5 active:scale-95 transition-all">
+                    Login as Officer
+                </button>
+</div>
+<p class="text-on-surface-variant font-medium">Join over 4,000+ farmers already growing smarter.</p>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#f3f4f5] dark:bg-stone-900 w-full rounded-t-none">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 py-16 w-full max-w-7xl mx-auto">
+<div class="space-y-4 mb-8 md:mb-0">
+<div class="font-['Manrope'] font-bold text-[#1B4332] text-2xl">AgriAdvisory</div>
+<div class="font-['Public_Sans'] text-sm text-stone-600 dark:text-stone-400">© 2024 AgriAdvisory. The Digital Agronomist.</div>
+</div>
+<div class="flex flex-wrap justify-center gap-8 font-['Public_Sans'] text-sm">
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#1B4332] dark:hover:text-white transition-colors" href="#">Privacy Policy</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#1B4332] dark:hover:text-white transition-colors" href="#">Terms of Service</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#1B4332] dark:hover:text-white transition-colors" href="#">Contact Support</a>
+<a class="text-stone-600 dark:text-stone-400 hover:text-[#1B4332] dark:hover:text-white transition-colors" href="#">Global Impact</a>
+</div>
+</div>
+</footer>
+</body></html>

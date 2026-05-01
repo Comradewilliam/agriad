@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}AgriAdvisory - Wasifu Wangu{% endblock %}
+
+{% block content %}
+<style>
+    .bg-off-primary { background-color: #002d1c; }
+    .text-off-primary { color: #002d1c; }
+    
+    .sidebar-editorial {
+        background-color: #00452e;
+        color: white;
+        border-radius: 2rem;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+    }
+    .blur-decor {
+        position: absolute;
+        bottom: -2rem; right: -2rem;
+        width: 10rem; height: 10rem;
+        background-color: #8bfe32;
+        opacity: 0.2;
+        border-radius: 50%;
+        filter: blur(40px);
+    }
+    .editorial-img {
+        width: 100%;
+        height: 12rem;
+        object-fit: cover;
+        border-radius: 1rem;
+        box-shadow: 0 8px 24px rgba(25, 28, 29, 0.06);
+    }
+    .form-container-box {
+        background: #ffffff;
+        border-radius: 1rem;
+        box-shadow: 0 8px 30px rgba(25, 28, 29, 0.04);
+        padding: 3rem;
+    }
+    
+    .form-control-custom, .form-select-custom {
+        background-color: #f3f4f5;
+        border: none !important;
+        padding: 1rem 1.5rem;
+        border-radius: 1rem;
+        transition: all 0.2s;
+        box-shadow: none !important;
+        font-weight: 500;
+        color: #191c1d !important;
+    }
+    
+    .btn-gradient {
+        background: linear-gradient(to right, #002d1c, #00452e);
+        color: white;
+        padding: 1rem 2.5rem;
+        border-radius: 2rem;
+        font-weight: bold;
+        border: none;
+        box-shadow: 0 8px 16px rgba(0, 45, 28, 0.2);
+    }
+
+    .crop-checkbox-card {
+        background-color: #f3f4f5;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 2px solid transparent;
+        user-select: none;
+    }
+    .crop-checkbox-card:has(input:checked) {
+        background-color: white;
+        border-color: #002d1c;
+        box-shadow: 0 4px 12px rgba(0, 45, 28, 0.05);
+    }
+    .crop-checkbox-card input {
+        width: 1.15rem;
+        height: 1.15rem;
+        accent-color: #002d1c;
+    }
+    .crop-checkbox-card.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+</style>
+
+<div class="row align-items-center mb-5 mt-4">
+    <div class="col-lg-8">
+        <h1 class="display-4 fw-bolder text-off-primary mb-2" style="font-family: 'Manrope', sans-serif;">Wasifu Wangu</h1>
+        <p class="text-muted fs-5 mb-0">Hariri taarifa zako za kibinafsi na za shamba lako ili upate ushauri sahihi zaidi.</p>
+    </div>
+    <div class="col-lg-4 text-end d-none d-lg-block">
+        <a href="{% url 'farmer_dashboard' %}" class="btn btn-light rounded-pill px-4 fw-bold shadow-sm"><i class="bi bi-arrow-left me-2"></i> Rudi Dashboard</a>
+    </div>
+</div>
+
+<div class="row gx-5 my-4 align-items-start">
+    <div class="col-lg-4 d-none d-lg-flex flex-column gap-4">
+        <div class="sidebar-editorial text-center">
+            <div class="position-relative z-3">
+                <div class="bg-white bg-opacity-20 d-inline-block rounded-circle p-4 mb-4">
+                    <i class="bi bi-person-bounding-box display-2 text-white"></i>
+                </div>
+                <h2 class="h3 fw-bold mb-2">{{ farmer.full_name }}</h2>
+                <p class="mb-0 opacity-75 fw-bold" style="letter-spacing: 2px;">{{ farmer.phone }}</p>
+                <div class="mt-4"><span class="badge bg-off-secondary text-dark rounded-pill px-3 py-2 fw-bold small">Mkulima Aliyehakikiwa</span></div>
+            </div>
+            <div class="blur-decor"></div>
+        </div>
+        <div class="p-4 rounded-4" style="background-color: #f3f4f5;">
+            <h5 class="fw-bold text-off-primary mb-3">BwanaShamba AI Support</h5>
+            <p class="small text-muted mb-0">Taarifa zako zinatusaidia kutoa majibu sahihi zaidi.</p>
+        </div>
+        <img class="editorial-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sDH27WYy3ls8ZsC-V6MThGrx8-_AZH41PkkGH_rHxafxW_QHyTcGpMuv4dcjndkbGcF3FhnzCIrit4z2A6BbilA2ad4oz_C3mk95bBz3NxPxGoIy_UQjZL-QgjvT120MgzqlIqapfLExsGlgr64SSdWYffK_l4pMZz4T9MGoUZFVho4S1_aXjP3nYDFiJbcjjnq4_SXYKt03hpjwUCf9ATdJjb7qA65y5v6sOl7I1D_WDujgvH_29nkjM_g1MPHzjnAYzlBEU-Y">
+    </div>
+
+    <div class="col-lg-8">
+        <div class="form-container-box">
+            <form method="post" class="d-flex flex-column gap-5">
+                {% csrf_token %}
+                
+                <div class="mb-2">
+                    <h4 class="fw-bold text-off-primary mb-4 pb-2 border-bottom">Taarifa Binafsi</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            {{ form.full_name|attr:"class:form-control w-100 form-control-custom" }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.phone|attr:"class:form-control w-100 form-control-custom"|attr:"readonly:readonly" }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-2">
+                    <h4 class="fw-bold text-off-primary mb-4 pb-2 border-bottom">Mahali Shamba Lilipo</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            {{ form.ward|attr:"class:form-select w-100 form-select-custom"|attr:"id:id_ward" }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form.village|attr:"class:form-select w-100 form-select-custom"|attr:"id:id_village" }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-2">
+                    <h4 class="fw-bold text-off-primary mb-4 pb-2 border-bottom">Maelezo ya Shamba</h4>
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted ms-1 mb-3">Zao Kuu (Upeo wa mazao 3)</label>
+                            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3">
+                                {% for choice in form.crops %}
+                                <div class="col">
+                                    <label class="crop-checkbox-card">
+                                        {{ choice.tag }}
+                                        <span class="fw-bold text-off-primary small">{{ choice.choice_label }}</span>
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                            <label class="form-label small fw-bold text-muted ms-1">Ukubwa wa Shamba (Hekta)</label>
+                            {{ form.farm_size|attr:"class:form-control w-100 form-control-custom" }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-4 border-top">
+                    <button type="submit" class="btn btn-gradient w-100 py-3 shadow-lg hover-lift">
+                        Hifadhi Marekebisho <i class="bi bi-check-circle ms-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const wardSelect = document.getElementById('id_ward');
+        const villageSelect = document.getElementById('id_village');
+        const initialVillage = "{{ farmer.village.id|default:'' }}";
+        const cropCheckboxes = document.querySelectorAll('input[name="crops"]');
+        const maxSelections = 3;
+        
+        function enforceMaxCheckboxes() {
+            const checkedCount = document.querySelectorAll('input[name="crops"]:checked').length;
+            cropCheckboxes.forEach(checkbox => {
+                if (checkedCount >= maxSelections) {
+                    if (!checkbox.checked) {
+                        checkbox.disabled = true;
+                        checkbox.parentElement.classList.add('disabled');
+                    }
+                } else {
+                    checkbox.disabled = false;
+                    checkbox.parentElement.classList.remove('disabled');
+                }
+            });
+        }
+
+        cropCheckboxes.forEach(cb => {
+            cb.addEventListener('change', enforceMaxCheckboxes);
+        });
+
+        function loadVillages(wardId, selectedVillageId = '') {
+            if (!wardId) { villageSelect.innerHTML = '<option value="">Chagua Kijiji</option>'; return; }
+            fetch(`/farmer/ajax/load-villages/?ward_id=${wardId}`)
+                .then(response => response.json())
+                .then(data => {
+                    villageSelect.innerHTML = '<option value="">Chagua Kijiji</option>';
+                    data.forEach(village => {
+                        const option = document.createElement('option');
+                        option.value = village.id; option.text = village.name;
+                        if (village.id == selectedVillageId) option.selected = true;
+                        villageSelect.appendChild(option);
+                    });
+                });
+        }
+
+        wardSelect.addEventListener('change', function() { loadVillages(this.value); });
+        if (wardSelect.value) { loadVillages(wardSelect.value, initialVillage); }
+        enforceMaxCheckboxes();
+    });
+</script>
+{% endblock %}

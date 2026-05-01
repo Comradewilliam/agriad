@@ -1,0 +1,17 @@
+[Unit]
+Description=gunicorn daemon for AgriAdvisory
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/agriadvisory
+ExecStart=/var/www/agriadvisory/venv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/run/gunicorn.sock \
+          config.wsgi:application
+
+[Install]
+WantedBy=multi-user.target

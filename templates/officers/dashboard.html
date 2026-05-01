@@ -1,0 +1,238 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}Officer Dashboard | {{ request.user.officer_profile.name }}{% endblock %}
+
+{% block content %}
+<style>
+    .off-surface-low { background-color: #f3f4f5; }
+    .off-surface-lowest { background-color: #ffffff; }
+    .off-surface-high { background-color: #e7e8e9; }
+    .off-primary { color: #002d1c; }
+    .bg-off-primary { background-color: #002d1c; }
+    .off-secondary-fixed { color: #8bfe32; }
+    .bg-off-secondary { background-color: #8bfe32; }
+    
+    .metric-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(113, 121, 115, 0.2);
+        border-radius: 1rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s;
+    }
+    .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+    
+    .map-card {
+        border: 1px solid rgba(113, 121, 115, 0.2);
+        border-radius: 1rem;
+        overflow: hidden;
+    }
+    .map-img-container {
+        position: relative;
+        height: 12rem;
+        background-color: #e7e8e9;
+    }
+    .map-img-container img {
+        width: 100%; height: 100%; object-fit: cover;
+    }
+    
+    .ticket-log-row {
+        padding: 1rem;
+        border-radius: 0.75rem;
+        border: 1px solid transparent;
+        transition: background-color 0.2s;
+    }
+    .ticket-log-row:hover {
+        background-color: #f3f4f5;
+        border-color: rgba(113, 121, 115, 0.1);
+    }
+    
+    .quick-box {
+        padding: 1.5rem;
+        border-radius: 1rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: all 0.3s;
+        border: 1px solid rgba(113, 121, 115, 0.2);
+    }
+    .quick-box:hover {
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="row align-items-center mb-5 mt-4">
+    <div class="col-md-7">
+        <h1 class="display-6 fw-bold off-primary mb-1">System Dashboard</h1>
+        <p class="text-muted mb-0">Administrative overview for Officer <strong>{{ request.user.officer_profile.name }}</strong></p>
+    </div>
+    <div class="col-md-5 text-md-end mt-3 mt-md-0">
+        <div class="d-flex justify-content-md-end gap-2">
+            <button class="btn off-surface-high off-primary fw-bold px-4 hover-lift border-0 d-flex align-items-center">
+                <i class="bi bi-file-earmark-bar-graph-fill me-2 fs-5"></i> Generate Report
+            </button>
+            <a href="{% url 'farmer_directory' %}" class="btn bg-off-primary text-white fw-bold px-4 hover-lift border-0 d-flex align-items-center shadow-sm">
+                <i class="bi bi-person-plus-fill me-2 fs-5"></i> Farmers
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <!-- Metrics Segment (Col 8) -->
+    <div class="col-lg-8">
+        <div class="row g-4 h-100">
+            <!-- Metric 1 -->
+            <div class="col-md-4">
+                <div class="metric-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="rounded p-2" style="background: #b1f0ce;">
+                            <i class="bi bi-people-fill off-primary fs-5"></i>
+                        </div>
+                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill">District</span>
+                    </div>
+                    <div>
+                        <p class="text-muted fw-bold small text-uppercase mb-1 tracking-wider">Total Farmers</p>
+                        <h3 class="display-6 fw-bold off-primary mb-0">{{ stats.total_farmers }}</h3>
+                        <div class="progress mt-3" style="height: 6px;">
+                            <div class="progress-bar" style="width: 100%; background: #00452e;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metric 2 -->
+            <div class="col-md-4">
+                <div class="metric-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="rounded p-2" style="background: rgba(186, 26, 26, 0.1);">
+                            <i class="bi bi-ticket-detailed-fill text-danger fs-5"></i>
+                        </div>
+                        <span class="badge bg-danger bg-opacity-10 text-danger rounded-pill">Action Req</span>
+                    </div>
+                    <div>
+                        <p class="text-muted fw-bold small text-uppercase mb-1 tracking-wider">Open Tickets</p>
+                        <h3 class="display-6 fw-bold off-primary mb-0">{{ stats.open_tickets }}</h3>
+                        <p class="text-danger small fw-bold mt-2 mb-0 flex items-center gap-1">
+                            <i class="bi bi-exclamation-triangle-fill"></i> Respond ASAP
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Metric 3 -->
+            <div class="col-md-4">
+                <div class="metric-card h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-4">
+                        <div class="rounded p-2" style="background: #ffdcc5;">
+                            <i class="bi bi-diagram-3-fill fs-5" style="color: #3e1e03;"></i>
+                        </div>
+                        <span class="badge rounded-pill" style="background: rgba(62, 30, 3, 0.1); color: #3e1e03;">Ward Base</span>
+                    </div>
+                    <div>
+                        <p class="text-muted fw-bold small text-uppercase mb-1 tracking-wider">Farmers In Ward</p>
+                        <h3 class="display-6 fw-bold off-primary mb-0">{{ stats.ward_farmers }}</h3>
+                        <p class="text-muted small mt-2 mb-0">Under your jurisdiction</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Weather Alerts Map Card (Col 4) -->
+    <div class="col-lg-4">
+        <div class="map-card bg-white shadow-sm h-100 d-flex flex-column">
+            <div class="map-img-container position-relative">
+                <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuChQckojZirkehxs_3lkWI0pRMUTwwCuQqUzKU8kZzXZ94i3RfLEk7tiYEEacgCcE2ZaD_uEKp3QQXSBhApXt3HL5HXR6j0zKwtN44s69XoehNWYqL-5hvvXgG-3Fk9nO5j6fiGumtrRE2cj5B9Z-9mX6Ffl3NapnTB_OtOY2pDtMk7_zNUzt-7PiUFYB5As0mvAsKeGhKJbIqfa72lPnbbjUAsLL-crtrRyBaq3JEoZXxXFLpd4dTDkLCZyBnrdnBaMSbDcsV5RQs" alt="Map">
+                <div class="position-absolute bottom-0 start-0 w-100" style="height: 50%; background: linear-gradient(to top, rgba(0,45,28,0.8), transparent);"></div>
+                <div class="position-absolute bottom-0 start-0 w-100 p-3 d-flex justify-content-between align-items-end">
+                    <span class="badge bg-danger rounded-pill fw-bold text-uppercase px-2 py-1" style="font-size: 10px; letter-spacing: 1px;">Alert: Rift Zone</span>
+                    <div class="bg-white px-2 py-1 rounded shadow-sm fw-bold off-primary border pb-1" style="font-size: 12px;">
+                        <i class="bi bi-sun-fill text-warning"></i> 32°C
+                    </div>
+                </div>
+            </div>
+            <div class="p-4 flex-grow-1 d-flex flex-column justify-content-between">
+                <div>
+                    <h6 class="fw-bold off-primary mb-2"><i class="bi bi-info-circle-fill me-1"></i> Weather Advisory</h6>
+                    <p class="text-muted small mb-3">Dry spell detected. Broadcast messages suggesting decreased irrigation intervals by 20% over 72 hours.</p>
+                </div>
+                <button class="btn w-100 fw-bold border" style="color: #002d1c; background: rgba(0, 45, 28, 0.05); border-color: rgba(0, 45, 28, 0.1) !important;">Broadcast Now</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <!-- Recent System Activity / Tickets Log -->
+    <div class="col-lg-8">
+        <div class="bg-white rounded-4 p-4 shadow-sm border h-100">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h5 class="fw-bold off-primary mb-0 text-uppercase" style="letter-spacing: -0.02em;">Recent Open Tickets</h5>
+                <a href="{% url 'officer_tickets' %}" class="text-decoration-none fw-bold small off-primary hover-lift">VIEW ALL <i class="bi bi-chevron-right"></i></a>
+            </div>
+            
+            <div class="d-flex flex-column gap-2">
+                {% for t in recent_tickets %}
+                <div class="ticket-log-row d-flex gap-3 align-items-center">
+                    <div class="rounded-circle d-flex justify-content-center align-items-center flex-shrink-0" style="width: 45px; height: 45px; background: rgba(186,26,26,0.1);">
+                        <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+                    </div>
+                    <div class="flex-grow-1">
+                        <div class="d-flex justify-content-between">
+                            <h6 class="fw-bold off-primary mb-1">{{ t.farmer.full_name }} <small class="text-muted fw-normal ms-1">({{ t.farmer.ward.name }})</small></h6>
+                            <span class="text-muted" style="font-size: 11px;">{{ t.created_at|date:"M d" }}</span>
+                        </div>
+                        <p class="text-muted small mb-0 w-75 text-truncate">{{ t.question }}</p>
+                    </div>
+                </div>
+                {% empty %}
+                <p class="text-muted text-center py-5">No open tickets at this time.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions Grid -->
+    <div class="col-lg-4 d-flex flex-column gap-3">
+        <a href="{% url 'farmer_directory' %}" class="quick-box text-decoration-none d-block bg-off-primary shadow-sm" style="flex: 1;">
+            <i class="bi bi-person-lines-fill mb-3 off-secondary-fixed fs-1"></i>
+            <div>
+                <h5 class="text-white fw-bold mb-1">Farmer Directory</h5>
+                <p class="mb-0 text-white opacity-75 small">Search and edit database records</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'officer_messaging' %}" class="quick-box text-decoration-none d-block bg-white shadow-sm" style="flex: 1;">
+            <i class="bi bi-broadcast off-primary mb-3 fs-1 text-primary"></i>
+            <div>
+                <h5 class="off-primary fw-bold mb-1">Communication Center</h5>
+                <p class="mb-0 text-muted small">Manage SMS broadcasts and alerts</p>
+            </div>
+        </a>
+        
+        <a href="{% url 'officer_tickets' %}" class="quick-box text-decoration-none d-block shadow-sm" style="flex: 1; background: #e7e8e9;">
+            <div class="d-flex justify-content-between align-items-center w-100">
+                <div class="d-flex align-items-center gap-3">
+                    <div class="p-3 rounded-4" style="background: rgba(0, 45, 28, 0.1);">
+                        <i class="bi bi-ticket-detailed-fill fs-3 off-primary"></i>
+                    </div>
+                    <div>
+                        <h6 class="off-primary fw-bold mb-1">Support Desk</h6>
+                        <p class="mb-0 text-muted" style="font-size: 11px;">Track escalated farmer inquiries</p>
+                    </div>
+                </div>
+                <i class="bi bi-chevron-right off-primary fw-bold"></i>
+            </div>
+        </a>
+    </div>
+</div>
+{% endblock %}

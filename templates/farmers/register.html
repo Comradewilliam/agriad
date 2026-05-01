@@ -1,0 +1,322 @@
+{% extends 'base.html' %}
+{% load i18n static widget_tweaks %}
+
+{% block title %}AgriAdvisory - Usajili wa Mkulima{% endblock %}
+
+{% block content %}
+<style>
+    .bg-off-primary { background-color: #002d1c; }
+    .text-off-primary { color: #002d1c; }
+    .bg-off-secondary { background-color: #8bfe32; }
+    
+    .sidebar-editorial {
+        background-color: #00452e;
+        color: white;
+        border-radius: 2rem;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        height: auto;
+    }
+    .blur-decor {
+        position: absolute;
+        bottom: -2rem; right: -2rem;
+        width: 15rem; height: 15rem;
+        background-color: #8bfe32;
+        opacity: 0.2;
+        border-radius: 50%;
+        filter: blur(60px);
+    }
+    .editorial-img {
+        width: 100%;
+        height: 14rem;
+        object-fit: cover;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 30px rgba(0, 45, 28, 0.1);
+        margin-top: 1.5rem;
+    }
+    .form-container-box {
+        background: #ffffff;
+        border-radius: 1.5rem;
+        box-shadow: 0 8px 40px rgba(25, 28, 29, 0.05);
+        padding: 3.5rem;
+    }
+    
+    .form-control-custom, .form-select-custom {
+        background-color: #f3f4f5;
+        border: none !important;
+        padding: 1.25rem 1.5rem;
+        border-radius: 1rem;
+        transition: all 0.2s;
+        box-shadow: none !important;
+        color: #191c1d !important;
+        font-weight: 500;
+    }
+    .form-control-custom:focus, .form-select-custom:focus {
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(0, 45, 28, 0.05) !important;
+        border: 1px solid rgba(0, 45, 28, 0.1) !important;
+    }
+    
+    .btn-gradient {
+        background: linear-gradient(to right, #002d1c, #00452e);
+        color: white;
+        padding: 1rem 3rem;
+        border-radius: 2rem;
+        font-weight: bold;
+        border: none;
+        box-shadow: 0 8px 24px rgba(0, 45, 28, 0.2);
+    }
+    
+    .progress-pill {
+        height: 8px;
+        flex: 1;
+        background-color: #f3f4f5;
+        border-radius: 4px;
+    }
+    .progress-pill.active {
+        background-color: #8bfe32;
+    }
+
+    .crop-checkbox-card {
+        background-color: #f3f4f5;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        border: 2px solid transparent;
+        user-select: none;
+    }
+    .crop-checkbox-card:has(input:checked) {
+        background-color: white;
+        border-color: #002d1c;
+        box-shadow: 0 4px 12px rgba(0, 45, 28, 0.05);
+    }
+    .crop-checkbox-card input {
+        width: 1.25rem;
+        height: 1.25rem;
+        accent-color: #002d1c;
+    }
+    .crop-checkbox-card.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+    .field-error {
+        color: #dc3545;
+        font-size: 11px;
+        margin-top: 5px;
+        display: block;
+        font-weight: 500;
+    }
+</style>
+
+<div class="row gx-5 my-5 align-items-stretch">
+    <!-- Sidebar Column -->
+    <div class="col-lg-4 d-none d-lg-flex flex-column gap-4">
+        <div class="sidebar-editorial">
+            <div class="position-relative z-3">
+                <span class="badge mb-3 py-2 px-3 border border-light text-uppercase tracking-widest text-white fw-bold" style="background: rgba(184, 243, 151, 0.2); backdrop-filter: blur(8px); letter-spacing: 0.1em; color: #8bfe32 !important;">BwanaShamba AI Support</span>
+                <h1 class="display-5 fw-bold mb-4" style="line-height: 1.1; font-family: 'Manrope', sans-serif;">Jiunge na Mapinduzi ya Kilimo.</h1>
+                <p class="fs-5 text-white opacity-75 mb-4" style="font-weight: 300;">Pata ushauri wa kitaalamu, tabiri za hali ya hewa ya eneo lako kwa urahisi zaidi.</p>
+                
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex align-items-center gap-3 p-3 rounded-4 bg-white bg-opacity-10 border border-white border-opacity-10">
+                        <div class="bg-off-secondary text-dark p-2 rounded-3"><i class="bi bi-robot fs-4"></i></div>
+                        <div>
+                            <div class="small fw-bold">Always-On AI Support</div>
+                            <div class="text-white opacity-50 small" style="font-size: 10px;">Available 24/7 via Web & SMS</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="blur-decor"></div>
+        </div>
+        
+        <div class="p-4 rounded-4" style="background-color: #f3f4f5;">
+            <h5 class="fw-bold text-off-primary mb-3">Faida za Usajili</h5>
+            <div class="d-flex flex-column gap-2">
+                <div class="d-flex align-items-center gap-2 small text-muted lh-sm">
+                    <i class="bi bi-check-circle-fill text-off-primary"></i> Ushauri wa mazao kulingana na eneo lako
+                </div>
+                <div class="d-flex align-items-center gap-2 small text-muted lh-sm">
+                    <i class="bi bi-check-circle-fill text-off-primary"></i> Taarifa za hali ya hewa kila siku
+                </div>
+                <div class="d-flex align-items-center gap-2 small text-muted lh-sm">
+                    <i class="bi bi-check-circle-fill text-off-primary"></i> Unganishwa na soko la mazao
+                </div>
+            </div>
+        </div>
+        
+        <img class="editorial-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5sDH27WYy3ls8ZsC-V6MThGrx8-_AZH41PkkGH_rHxafxW_QHyTcGpMuv4dcjndkbGcF3FhnzCIrit4z2A6BbilA2ad4oz_C3mk95bBz3NxPxGoIy_UQjZL-QgjvT120MgzqlIqapfLExsGlgr64SSdWYffK_l4pMZz4T9MGoUZFVho4S1_aXjP3nYDFiJbcjjnq4_SXYKt03hpjwUCf9ATdJjb7qA65y5v6sOl7I1D_WDujgvH_29nkjM_g1MPHzjnAYzlBEU-Y" alt="African Farmer">
+    </div>
+
+    <!-- Registration Form -->
+    <div class="col-lg-8">
+        <div class="form-container-box">
+            <div class="d-flex justify-content-between align-items-center mb-5">
+                <span class="text-uppercase small fw-extrabold text-off-secondary" style="letter-spacing: 2px;">Hatua ya 1 kati ya 2</span>
+                <span class="small fw-bold text-muted">Taarifa Binafsi</span>
+            </div>
+            
+            <div class="d-flex gap-2 mb-5">
+                <div class="progress-pill active"></div>
+                <div class="progress-pill"></div>
+            </div>
+
+            {% if form.errors %}
+            <div class="alert alert-danger p-3 rounded-4 small mb-4">
+                <strong>Tafadhali rekebisha makosa yafuatayo:</strong>
+                <ul class="mb-0 mt-2">
+                    {% for field, errors in form.errors.items %}
+                        {% for error in errors %}
+                            <li>{{ field|title }}: {{ error }}</li>
+                        {% endfor %}
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <form method="post" id="registrationForm">
+                {% csrf_token %}
+                
+                <div class="mb-5">
+                    <h2 class="fw-black text-off-primary mb-4" style="font-family: 'Manrope', sans-serif;">Taarifa za Mkulima</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted ms-1">Jina Kamili</label>
+                            {{ form.full_name|attr:"class:form-control w-100 form-control-custom"|attr:"placeholder:Jina Kamili (Full Name)" }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted ms-1">Namba ya Simu</label>
+                            {{ form.phone|attr:"class:form-control w-100 form-control-custom"|attr:"placeholder:Namba ya Simu" }}
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-5">
+                    <h2 class="fw-black text-off-primary mb-4" style="font-family: 'Manrope', sans-serif;">Mahali Shamba Lilipo</h2>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted ms-1">Kata</label>
+                            {{ form.ward|attr:"class:form-select w-100 form-select-custom"|attr:"id:id_ward" }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-bold text-muted ms-1">Kijiji</label>
+                            {{ form.village|attr:"class:form-select w-100 form-select-custom"|attr:"id:id_village" }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted ms-1">GPS Location (Sio Lazima / Optional)</label>
+                            {{ form.gps_location|attr:"class:form-control w-100 form-control-custom"|attr:"placeholder:Mfano: -4.567, 34.567" }}
+                        </div>
+                    </div>
+                    <small class="text-muted mt-2 d-block ms-1" style="font-size: 11px;">*Tafadhali chagua kata kwanza kuona vijiji husika.</small>
+                </div>
+
+                <div class="mb-5">
+                    <h2 class="fw-black text-off-primary mb-4" style="font-family: 'Manrope', sans-serif;">Maelezo ya Shamba</h2>
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <label class="form-label small fw-bold text-muted ms-1 mb-3">Zao Kuu (Chagua mazao yasiyozidi 3)</label>
+                            <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3" id="cropsGrid">
+                                {% for choice in form.crops %}
+                                <div class="col">
+                                    <label class="crop-checkbox-card">
+                                        {{ choice.tag }}
+                                        <span class="fw-bold text-off-primary small">{{ choice.choice_label }}</span>
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        <div class="col-md-6 mt-4">
+                            <label class="form-label small fw-bold text-muted ms-1">Ukubwa wa Shamba (Hekta)</label>
+                            {{ form.farm_size|attr:"class:form-control w-100 form-control-custom"|attr:"placeholder:Mfano: 1.5, 4, 18" }}
+                        </div>
+                        <div class="col-12 mt-4">
+                            <label class="form-label small fw-bold text-muted ms-1">Maelezo Mengine (Sio Lazima / Optional)</label>
+                            {{ form.notes|attr:"class:form-control w-100 form-control-custom"|attr:"rows:3"|attr:"placeholder:Maelezo zaidi kuhusu shamba lako" }}
+                        </div>
+                    </div>
+                    <div style="display: none;">{{ form.language_preference }}</div>
+                </div>
+
+                <!-- Actions -->
+                <div class="d-flex justify-content-between align-items-center mt-5 pt-4 border-top">
+                    <button type="button" class="btn fw-bold text-off-primary bg-light px-4 py-2 rounded-pill hover-lift shadow-sm">Ghairi</button>
+                    <button type="submit" class="btn btn-gradient d-flex align-items-center gap-2 hover-lift" id="submitBtn">
+                        Hifadhi na Endelea <i class="bi bi-arrow-right"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Privacy Box -->
+        <div class="d-flex gap-3 align-items-start p-4 rounded-4 mt-4" style="background-color: #ffdcc5; color: #653d1e; border: 1px solid rgba(101, 61, 30, 0.1);">
+            <i class="bi bi-shield-lock-fill fs-4" style="color: #3e1e03;"></i>
+            <p class="small mb-0 opacity-85">
+                <strong>Kumbuka:</strong> Taarifa hizi ni za siri na zitatumika tu kukupatia ushauri sahihi wa kilimo kupitia huduma ya AgriAdvisory. Tunajali usalama wa data zako.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const wardSelect = document.getElementById('id_ward');
+        const villageSelect = document.getElementById('id_village');
+        const cropCheckboxes = document.querySelectorAll('input[name="crops"]');
+        const registrationForm = document.getElementById('registrationForm');
+        const maxSelections = 3;
+
+        // AJAX Village Loading
+        wardSelect.addEventListener('change', function() {
+            const wardId = this.value;
+            villageSelect.innerHTML = '<option value="">Pakia...</option>';
+            if (wardId) {
+                fetch(`/farmer/ajax/load-villages/?ward_id=${wardId}`)
+                    .then(response => response.json())
+                    .then(data => {
+                        villageSelect.innerHTML = '<option value="">Chagua Kijiji</option>';
+                        data.forEach(village => {
+                            const option = document.createElement('option');
+                            option.value = village.id; option.text = village.name;
+                            villageSelect.appendChild(option);
+                        });
+                    });
+            } else { villageSelect.innerHTML = '<option value="">Chagua Kijiji</option>'; }
+        });
+
+        // Max 3 Crop Selections logic
+        function updateCropSelection() {
+            const checkedCount = document.querySelectorAll('input[name="crops"]:checked').length;
+            cropCheckboxes.forEach(checkbox => {
+                if (checkedCount >= maxSelections) {
+                    if (!checkbox.checked) {
+                        checkbox.disabled = true;
+                        checkbox.parentElement.classList.add('disabled');
+                    }
+                } else {
+                    checkbox.disabled = false;
+                    checkbox.parentElement.classList.remove('disabled');
+                }
+            });
+        }
+
+        cropCheckboxes.forEach(cb => cb.addEventListener('change', updateCropSelection));
+
+        // Submit listener for debugging and safety
+        registrationForm.addEventListener('submit', function(e) {
+            const checkedCount = document.querySelectorAll('input[name="crops"]:checked').length;
+            if (checkedCount === 0) {
+                alert('Tafadhali chagua angalau zao moja. (Please select at least one crop.)');
+                e.preventDefault();
+                return;
+            }
+            console.log('Form submitting...');
+        });
+    });
+</script>
+{% endblock %}

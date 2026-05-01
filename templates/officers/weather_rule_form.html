@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{{ action }} Weather Rule | Officer{% endblock %}
+
+{% block content %}
+<style>
+    .off-primary { color: #002d1c; }
+    .bg-off-primary { background-color: #002d1c; }
+    .metric-card {
+        background-color: #ffffff;
+        border: 1px solid rgba(113, 121, 115, 0.2);
+        border-radius: 1rem;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    }
+</style>
+
+<div class="row align-items-center mb-4 mt-4">
+    <div class="col-md-12">
+        <a href="{% url 'weather_rules_list' %}" class="text-decoration-none text-muted mb-2 d-inline-block"><i class="bi bi-arrow-left"></i> Back to Rules</a>
+        <h1 class="display-6 fw-bold off-primary mb-1">{{ action }} Weather Rule</h1>
+        <p class="text-muted mb-0">Define conditions for automated weather alerts to farmers.</p>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="metric-card p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Weather Condition</label>
+                        {{ form.weather_condition }}
+                        {% if form.weather_condition.errors %}
+                            <div class="text-danger small mt-1">{{ form.weather_condition.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Target Crop (Optional)</label>
+                        {{ form.crop }}
+                        <div class="form-text">Leave blank to target all farmers regardless of crop.</div>
+                        {% if form.crop.errors %}
+                            <div class="text-danger small mt-1">{{ form.crop.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-md-4 mt-4">
+                        <label class="form-label fw-bold">Operator</label>
+                        {{ form.operator }}
+                        {% if form.operator.errors %}
+                            <div class="text-danger small mt-1">{{ form.operator.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mt-4">
+                        <label class="form-label fw-bold">Numeric Value</label>
+                        {{ form.threshold_value }}
+                        <div class="form-text">For &gt;, &lt;, == (e.g. 35)</div>
+                        {% if form.threshold_value.errors %}
+                            <div class="text-danger small mt-1">{{ form.threshold_value.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    <div class="col-md-4 mt-4">
+                        <label class="form-label fw-bold">String Value</label>
+                        {{ form.threshold_string }}
+                        <div class="form-text">For 'contains' (e.g. rain)</div>
+                        {% if form.threshold_string.errors %}
+                            <div class="text-danger small mt-1">{{ form.threshold_string.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-12 mt-4">
+                        <label class="form-label fw-bold">Message Template</label>
+                        {{ form.message_template }}
+                        <div class="form-text">Use <code>{farmer_name}</code> as a placeholder. e.g. "Hujambo {farmer_name}, kuna uwezekano mkubwa wa mvua leo."</div>
+                        {% if form.message_template.errors %}
+                            <div class="text-danger small mt-1">{{ form.message_template.errors.0 }}</div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="col-12 mt-4">
+                        <hr class="text-muted">
+                        <div class="d-flex justify-content-end gap-2">
+                            <a href="{% url 'weather_rules_list' %}" class="btn btn-outline-secondary px-4 fw-bold rounded-3">Cancel</a>
+                            <button type="submit" class="btn bg-off-primary text-white px-4 fw-bold rounded-3 border-0 shadow-sm">{{ action }} Rule</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="metric-card p-4 bg-light border-0">
+            <h6 class="fw-bold off-primary mb-3"><i class="bi bi-info-circle-fill text-primary me-2"></i> How Rules Work</h6>
+            <p class="small text-muted mb-2">The system checks the OpenWeather API every hour for each ward.</p>
+            <ul class="small text-muted ps-3 mb-0">
+                <li class="mb-2"><strong>Operator ==, <, >:</strong> Compares the temperature.</li>
+                <li class="mb-2"><strong>Contains:</strong> Checks if the weather description contains a word (e.g., "rain", "clouds", "clear").</li>
+                <li><strong>Deduplication:</strong> A farmer won't receive the same alert type more than once in 24 hours.</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

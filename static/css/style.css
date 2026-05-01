@@ -1,0 +1,131 @@
+:root {
+    --primary-green: #2ecc71;
+    --dark-green: #27ae60;
+    --earth-brown: #d35400;
+    --light-bg: #fdfbf7;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--light-bg);
+}
+
+.text-primary-green { color: var(--primary-green) !important; }
+.bg-primary-green { background-color: var(--primary-green) !important; }
+.text-earth-brown { color: var(--earth-brown) !important; }
+.bg-earth-brown { background-color: var(--earth-brown) !important; color: white; }
+
+.btn-primary {
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-green) !important;
+    border-color: var(--dark-green) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(46, 204, 113, 0.3);
+}
+
+/* Premium Classes */
+.card {
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.hover-lift {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+.form-control, .input-group-text, .form-select {
+    border-radius: 10px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+}
+.form-control:focus {
+    box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.15);
+    border-color: var(--primary-green);
+}
+
+/* Premium Input Group seamless border bridging */
+.input-group-text {
+    background-color: transparent;
+    border-right: none;
+}
+.input-group .form-control {
+    border-left: none;
+}
+.input-group:focus-within .input-group-text {
+    border-color: var(--primary-green);
+    color: var(--primary-green);
+}
+
+.letter-spacing-lg {
+    letter-spacing: 0.5em;
+}
+
+/* Empty, Loading, and Error States */
+.empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    border: 2px dashed #e2e8f0;
+    border-radius: 16px;
+    background-color: #f8fafc;
+    color: #64748b;
+}
+
+.empty-state-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    color: #cbd5e1;
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(4px);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.loading-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.spinner-terra {
+    width: 3rem;
+    height: 3rem;
+    border: 4px solid var(--light-bg);
+    border-top-color: var(--primary-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Glassmorphism */
+.glass-panel {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(31, 38, 135, 0.05);
+}
+
+.badge-earth {
+    background-color: var(--earth-brown);
+    color: white;
+}

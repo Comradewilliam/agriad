@@ -1,0 +1,246 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}Messaging & Alerts Center | AgriAdvisory Officer{% endblock %}
+
+{% block content %}
+<style>
+    body { background-color: #f8f9fa; }
+    .text-off-primary { color: #002d1c; }
+    .bg-off-primary { background-color: #002d1c; }
+    .text-off-secondary { color: #326b00; }
+    .bg-off-secondary { background-color: #8bfe32; }
+    
+    .sidebar-nav-officer {
+        width: 240px;
+        background-color: #f3f4f5;
+        border-right: 1px solid rgba(193, 200, 194, 0.2);
+        height: 100vh;
+        position: fixed;
+        left: 0; top: 0;
+        padding-top: 5rem;
+        z-index: 40;
+    }
+    .main-content-officer {
+        margin-left: 240px;
+        padding: 2rem;
+    }
+    @media (max-width: 991.98px) {
+        .sidebar-nav-officer { display: none; }
+        .main-content-officer { margin-left: 0; }
+    }
+    
+    .nav-link-officer {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 1.25rem;
+        color: #414844;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        border-radius: 0.5rem;
+        margin: 0.25rem 0.75rem;
+        transition: all 0.2s;
+    }
+    .nav-link-officer:hover {
+        background-color: rgba(0, 45, 28, 0.05);
+        color: #002d1c;
+    }
+    .nav-link-officer.active {
+        background-color: rgba(139, 254, 50, 0.2);
+        color: #1B4332;
+    }
+    
+    .broadcast-card {
+        background: white;
+        border: 1px solid rgba(193, 200, 194, 0.2);
+        border-radius: 1.5rem;
+        padding: 2.5rem;
+        box-shadow: 0 8px 30px rgba(25, 28, 29, 0.04);
+    }
+    
+    .instruction-card {
+        background-color: #002d1c;
+        color: white;
+        border-radius: 1.5rem;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .form-control-custom {
+        background-color: #f3f4f5;
+        border: none;
+        border-radius: 0.75rem;
+        padding: 0.75rem 1rem;
+        transition: all 0.2s;
+    }
+    .form-control-custom:focus {
+        background-color: white;
+        box-shadow: 0 0 0 3px rgba(0, 45, 28, 0.1);
+    }
+    
+    .blast-decor {
+        position: absolute; right: -2rem; bottom: -2rem;
+        font-size: 8rem; opacity: 0.05;
+        transform: rotate(-15deg);
+    }
+</style>
+
+<!-- Side Navigation -->
+<aside class="sidebar-nav-officer">
+    <div class="px-4 mb-3"><span class="text-uppercase small fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Management</span></div>
+    <nav>
+        <a href="{% url 'officer_dashboard' %}" class="nav-link-officer">
+            <i class="bi bi-speedometer2 fs-5"></i> Dashboard
+        </a>
+        <a href="{% url 'farmer_directory' %}" class="nav-link-officer">
+            <i class="bi bi-people-fill fs-5"></i> Farmer Registry
+        </a>
+        
+        <div class="px-4 mb-3 mt-4"><span class="text-uppercase small fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Advisory</span></div>
+        <a href="{% url 'officer_messaging' %}" class="nav-link-officer active">
+            <i class="bi bi-broadcast fs-5"></i> Broadcast Center
+        </a>
+        <a href="{% url 'officer_content' %}" class="nav-link-officer">
+            <i class="bi bi-journal-text fs-5"></i> Knowledge Base
+        </a>
+    </nav>
+</aside>
+
+<!-- Main Page Content -->
+<main class="main-content-officer">
+    <!-- Header Section -->
+    <div class="mb-5">
+        <h1 class="display-5 fw-black text-off-primary mb-2" style="font-family: 'Manrope', sans-serif;">Messaging Center</h1>
+        <p class="text-muted mb-0">Direct communication tools for targeted farmer engagement and critical regional alerts.</p>
+    </div>
+
+    <div class="row g-5">
+        <!-- Broadcast Form -->
+        <div class="col-lg-7">
+            <div class="broadcast-card">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-off-primary text-off-secondary p-3 rounded-circle me-3">
+                        <i class="bi bi-megaphone-fill fs-4"></i>
+                    </div>
+                    <h4 class="fw-bold text-off-primary mb-0">Send Targeted Message</h4>
+                </div>
+                
+                <form method="post" class="d-flex flex-column gap-4">
+                    {% csrf_token %}
+                    <div>
+                        <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Message Content</label>
+                        <textarea class="form-control form-control-custom" name="content" rows="6" placeholder="Andika ujumbe wako hapa kisha utumwa kwa wakulima wako..." required></textarea>
+                        <div class="mt-2 d-flex justify-content-between small text-muted">
+                            <span>Kikomo cha ujumbe: 160 characters (Standard SMS)</span>
+                            <span id="charCount">0/160</span>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Filter by Village (Optional)</label>
+                            <select class="form-select form-control-custom border-0 shadow-none" name="village_id">
+                                <option value="">All Villages</option>
+                                {% for village in villages %}
+                                <option value="{{ village.id }}">{{ village.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Filter by Crop (Optional)</label>
+                            <select class="form-select form-control-custom border-0 shadow-none" name="crop_id">
+                                <option value="">All Crops</option>
+                                {% for crop in crops %}
+                                <option value="{{ crop.id }}">{{ crop.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Filter by Farmer (Optional)</label>
+                            <select class="form-select form-control-custom border-0 shadow-none" name="farmer_id">
+                                <option value="">All Farmers</option>
+                                {% for farmer in farmers %}
+                                <option value="{{ farmer.id }}">{{ farmer.full_name }} ({{ farmer.phone }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Priority Level</label>
+                            <select class="form-select form-control-custom border-0 shadow-none" name="priority">
+                                <option value="normal">Normal</option>
+                                <option value="critical" class="text-danger fw-bold">Critical Alert</option>
+                                <option value="informational">Informational</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Farm Size Min (Hectares)</label>
+                            <input type="number" step="any" class="form-control form-control-custom" name="farm_size_min" placeholder="e.g. 1">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="text-uppercase small fw-extrabold text-muted mb-2 d-block" style="font-size: 10px; letter-spacing: 1px;">Farm Size Max (Hectares)</label>
+                            <input type="number" step="any" class="form-control form-control-custom" name="farm_size_max" placeholder="e.g. 10">
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-off-primary text-white w-100 py-3 rounded-pill shadow fw-bold d-flex align-items-center justify-content-center gap-2">
+                            Send Broadcast SMS <i class="bi bi-send-fill ms-2"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Instructions & Recent Activity -->
+        <div class="col-lg-5 d-flex flex-column gap-4">
+            <div class="instruction-card shadow-lg">
+                <i class="bi bi-info-circle-fill text-off-secondary display-6 mb-3 d-block"></i>
+                <h5 class="fw-bold mb-3">Broadcast Instructions</h5>
+                <p class="small mb-4 text-white opacity-75">Using this tool, you can broadcast bulk SMS campaigns efficiently through Africa's Talking via background workers. Leaving filters empty will send globally to your Ward constraints based upon the current iteration mapping.</p>
+                <ul class="list-unstyled small mb-0 d-flex flex-column gap-2 opacity-75">
+                    <li><i class="bi bi-check2-circle text-off-secondary me-2"></i> <strong>Real-time Delivery:</strong> Messages are queued immediately.</li>
+                    <li><i class="bi bi-check2-circle text-off-secondary me-2"></i> <strong>Audit Logging:</strong> All broadcasts are recorded for compliance.</li>
+                </ul>
+                <i class="bi bi-broadcast blast-decor text-white"></i>
+            </div>
+
+            <div class="p-4 rounded-4 bg-white border border-light-subtle shadow-sm">
+                <h6 class="fw-bold text-off-primary mb-4 border-bottom pb-2">Recent Broadcasts</h6>
+                <div class="d-flex flex-column gap-3">
+                    <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded-3">
+                        <div>
+                            <div class="fw-bold small mb-1">Mvua za Mapema Alert</div>
+                            <div class="text-muted" style="font-size: 9px;">Sent to <strong>124 Farmers</strong> in Muhange</div>
+                        </div>
+                        <span class="badge bg-success bg-opacity-10 text-success rounded-pill fw-bold" style="font-size: 9px;">DELIVERED</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded-3">
+                        <div>
+                            <div class="fw-bold small mb-1">Pest Management Update</div>
+                            <div class="text-muted" style="font-size: 9px;">Sent to <strong>All Farmers</strong> in Ward</div>
+                        </div>
+                        <span class="badge bg-warning bg-opacity-10 text-warning rounded-pill fw-bold" style="font-size: 9px;">PENDING</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.querySelector('textarea[name="content"]').addEventListener('input', function() {
+        const length = this.value.length;
+        document.getElementById('charCount').textContent = length + '/160';
+        if(length > 160) {
+            document.getElementById('charCount').classList.add('text-danger');
+            document.getElementById('charCount').classList.add('fw-bold');
+        } else {
+            document.getElementById('charCount').classList.remove('text-danger');
+            document.getElementById('charCount').classList.remove('fw-bold');
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Delete Content" %}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0 mt-5">
+            <div class="card-body p-5 text-center">
+                <i class="bi bi-exclamation-triangle-fill text-danger display-1 mb-4"></i>
+                <h3 class="mb-4">{% trans "Delete Content?" %}</h3>
+                <p class="text-muted mb-4">
+                    {% trans "Are you sure you want to delete the content" %} <strong>{{ content.title }}</strong>? 
+                    {% trans "This action cannot be undone." %}
+                </p>
+                
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-flex justify-content-center gap-3">
+                        <a href="{% url 'admin_panel:landing_content_list' %}" class="btn btn-outline-secondary">
+                            {% trans "Cancel" %}
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            {% trans "Delete Content" %}
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

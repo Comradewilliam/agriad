@@ -1,0 +1,350 @@
+{% extends 'base.html' %}
+{% load i18n static %}
+
+{% block title %}AgriAdvisory System | Farmer Directory{% endblock %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f8f9fa;
+        font-size: 0.875rem;
+    }
+    .text-off-primary { color: #002d1c; }
+    .bg-off-primary { background-color: #002d1c; }
+    .text-off-secondary { color: #326b00; }
+    .bg-off-secondary { background-color: #8bfe32; }
+    
+    .sidebar-nav-officer {
+        width: 240px;
+        background-color: #f3f4f5;
+        border-right: 1px solid rgba(193, 200, 194, 0.2);
+        height: 100vh;
+        position: fixed;
+        left: 0; top: 0;
+        padding-top: 5rem;
+        z-index: 40;
+    }
+    .main-content-officer {
+        margin-left: 240px;
+        padding: 2rem;
+    }
+    @media (max-width: 991.98px) {
+        .sidebar-nav-officer { display: none; }
+        .main-content-officer { margin-left: 0; }
+    }
+    
+    .nav-link-officer {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.6rem 1.25rem;
+        color: #414844;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.8rem;
+        border-radius: 0.5rem;
+        margin: 0.25rem 0.75rem;
+        transition: all 0.2s;
+    }
+    .nav-link-officer:hover {
+        background-color: rgba(0, 45, 28, 0.05);
+        color: #002d1c;
+    }
+    .nav-link-officer.active {
+        background-color: rgba(139, 254, 50, 0.2);
+        color: #1B4332;
+    }
+    
+    .table-container {
+        background: white;
+        border: 1px solid rgba(193, 200, 194, 0.3);
+        border-radius: 0.5rem;
+        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(25, 28, 29, 0.03);
+    }
+    .table thead th {
+        background-color: #f3f4f5;
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #717973;
+        padding: 0.75rem 1rem;
+        border-bottom: 2px solid rgba(193, 200, 194, 0.1);
+    }
+    .table tbody td {
+        padding: 1rem;
+        vertical-align: middle;
+        border-bottom: 1px solid rgba(193, 200, 194, 0.1);
+    }
+    
+    .status-badge {
+        font-size: 0.65rem;
+        font-weight: 800;
+        padding: 0.25rem 0.75rem;
+        border-radius: 1rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        text-transform: uppercase;
+    }
+    .status-stable { background-color: rgba(50, 107, 0, 0.1); color: #326b00; }
+    .status-critical { background-color: rgba(186, 26, 26, 0.1); color: #ba1a1a; }
+    
+    .filter-card {
+        background: white;
+        border: 1px solid rgba(193, 200, 194, 0.3);
+        border-radius: 0.5rem;
+        padding: 1.25rem;
+    }
+    .filter-label {
+        font-size: 0.65rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        color: #717973;
+        letter-spacing: 0.05em;
+        display: block;
+        margin-bottom: 0.5rem;
+    }
+    
+    .farmer-avatar-sm {
+        width: 32px; height: 32px;
+        border-radius: 4px;
+        background-color: #b1f0ce;
+        color: #002114;
+        display: flex; align-items: center; justify-content: center;
+        font-weight: bold; font-size: 0.75rem;
+    }
+</style>
+
+<!-- Side Navigation (Officer Specific) -->
+<aside class="sidebar-nav-officer">
+    <div class="px-4 mb-3"><span class="text-uppercase small fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Management</span></div>
+    <nav>
+        <a href="{% url 'officer_dashboard' %}" class="nav-link-officer">
+            <i class="bi bi-speedometer2 fs-5"></i> Dashboard
+        </a>
+        <a href="{% url 'farmer_directory' %}" class="nav-link-officer active">
+            <i class="bi bi-people-fill fs-5"></i> Farmer Registry
+        </a>
+        <a href="#" class="nav-link-officer">
+            <i class="bi bi-geo-alt-fill fs-5"></i> Ward Coverage
+        </a>
+        
+        <div class="px-4 mb-3 mt-4"><span class="text-uppercase small fw-bold text-muted" style="font-size: 10px; letter-spacing: 1px;">Advisory</span></div>
+        <a href="{% url 'officer_messaging' %}" class="nav-link-officer">
+            <i class="bi bi-broadcast fs-5"></i> Broadcast Center
+        </a>
+        <a href="{% url 'officer_content' %}" class="nav-link-officer">
+            <i class="bi bi-journal-text fs-5"></i> Knowledge Base
+        </a>
+    </nav>
+</aside>
+
+<!-- Main Page Content -->
+<main class="main-content-officer">
+    <!-- Header Section -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-5 gap-3">
+        <div>
+            <h1 class="display-6 fw-black text-off-primary mb-1" style="font-family: 'Manrope', sans-serif; letter-spacing: -1px;">Agricultural Registry</h1>
+            <div class="d-flex align-items-center gap-3">
+                <span class="small text-muted">System Status: <strong class="text-off-secondary">Synchronized</strong></span>
+                <span class="text-muted opacity-25">|</span>
+                <span class="small text-muted">Active Farmers: <strong>{{ farmers|length }}</strong></span>
+            </div>
+        </div>
+        <div class="d-flex gap-2">
+            <button class="btn btn-off-primary text-white shadow-sm fw-bold px-4 rounded-3 d-flex align-items-center gap-2">
+                <i class="bi bi-plus-circle"></i> New Entry
+            </button>
+            <button class="btn btn-white bg-white border border-light-subtle shadow-sm px-3 rounded-3 fw-bold small">
+                <i class="bi bi-file-earmark-arrow-up"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Sidebar Filters -->
+        <div class="col-lg-3 col-xl-2">
+            <div class="d-flex flex-column gap-4">
+                <div class="filter-card">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="filter-label mb-0">Filters</span>
+                        <button class="btn btn-link p-0 small fw-bold text-decoration-none text-off-primary" style="font-size: 11px;">Clear</button>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="filter-label">Ward Location</label>
+                        <select class="form-select form-select-sm border-0 bg-light rounded-3 py-2 px-3 fw-medium">
+                            <option>All Locations</option>
+                            <option>{{ request.user.officer_profile.working_ward.name }}</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="filter-label">Verification</label>
+                        <div class="form-check small mb-1">
+                            <input class="form-check-input" type="checkbox" id="v1" checked>
+                            <label class="form-check-label" for="v1">Verified Profiles</label>
+                        </div>
+                        <div class="form-check small">
+                            <input class="form-check-input" type="checkbox" id="v2">
+                            <label class="form-check-label" for="v2">Pending Review</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-3 rounded-4 border border-success border-opacity-10" style="background-color: rgba(50,107,0,0.05);">
+                    <span class="filter-label text-off-secondary mb-2">Health Indicators</span>
+                    <div class="d-flex justify-content-between mb-1">
+                        <span class="small text-muted" style="font-size: 11px;">SMS Delivery</span>
+                        <span class="small fw-bold text-off-secondary">98.2%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Density Table -->
+        <div class="col-lg-9 col-xl-10">
+            <div class="table-container shadow-sm border-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead>
+                            <tr>
+                                <th>Farmer ID / Name</th>
+                                <th>Location</th>
+                                <th>Asset Data</th>
+                                <th>Status</th>
+                                <th>Last Sync</th>
+                                <th class="text-end">Ops</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for farmer in farmers %}
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="farmer-avatar-sm">
+                                            {{ farmer.full_name|slice:":2"|upper }}
+                                        </div>
+                                        <div>
+                                            <div class="fw-bold text-dark lh-1">{{ farmer.full_name }}</div>
+                                            <div class="text-muted font-monospace" style="font-size: 10px;">{{ farmer.phone }}</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="fw-bold small">{{ farmer.ward.name }}</div>
+                                    <div class="text-muted text-uppercase" style="font-size: 9px;">{{ farmer.village.name }}</div>
+                                </td>
+                                <td>
+                                    <div class="d-flex flex-column gap-1">
+                                        <span class="badge bg-off-primary bg-opacity-10 text-off-primary py-1 px-2 fw-bold" style="font-size: 10px; width: fit-content;">
+                                            {{ farmer.crops.first.name|default:"Mazao" }} ({{ farmer.farm_size }} Ha)
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge status-stable">
+                                        <span class="rounded-circle" style="width: 6px; height: 6px; background-color: currentColor;"></span>
+                                        STABLE
+                                    </span>
+                                </td>
+                                <td class="font-monospace text-muted" style="font-size: 11px;">{% now "Y-m-d H:i" %}</td>
+                                <td class="text-end">
+                                    <div class="d-flex justify-content-end gap-1">
+                                        <button class="btn btn-sm btn-light border-0"><i class="bi bi-graph-up text-muted"></i></button>
+                                        <button class="btn btn-sm btn-light border-0"><i class="bi bi-pencil-square text-muted"></i></button>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="6" class="text-center py-5 text-muted">
+                                    No farmers found in your designated ward.
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <!-- Pagination Mini -->
+                <div class="px-4 py-2 border-top bg-light d-flex justify-content-between align-items-center">
+                    <span class="small fw-bold text-muted text-uppercase" style="font-size: 10px;">Record Count: {{ farmers|length }}</span>
+                    <div class="d-flex gap-1">
+                        <button class="btn btn-sm btn-white border px-2 py-0 small bg-white">Prev</button>
+                        <button class="btn btn-sm btn-off-primary text-white px-2 py-0 small fw-bold">1</button>
+                        <button class="btn btn-sm btn-white border px-2 py-0 small bg-white">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Spotlights Mockups as per design -->
+            <div class="mt-5 mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="text-uppercase small fw-bold text-off-primary mb-0" style="letter-spacing: 1px;">Active Profile Monitor</h5>
+                    <span class="badge bg-light text-muted px-2 py-1 rounded">LIVE DATA FEED</span>
+                </div>
+                
+                <div class="row g-4">
+                    {% if farmers.0 %}
+                    <div class="col-md-4">
+                        <div class="card border-0 shadow-sm p-4 h-100">
+                            <div class="d-flex align-items-center gap-3 mb-4">
+                                <div class="bg-light rounded p-3 text-secondary-emphasis">
+                                    <i class="bi bi-person-circle fs-2"></i>
+                                </div>
+                                <div>
+                                    <h6 class="fw-bold mb-0 text-off-primary">{{ farmers.0.full_name }}</h6>
+                                    <p class="small text-muted mb-0 font-monospace" style="font-size: 10px;">{{ farmers.0.village.name|upper }} ZONE</p>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-4">
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded text-center">
+                                        <p class="mb-0 text-muted text-uppercase fw-bold" style="font-size: 8px;">Category</p>
+                                        <p class="mb-0 fw-bold text-off-primary small">Specialist</p>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="bg-light p-2 rounded text-center">
+                                        <p class="mb-0 text-muted text-uppercase fw-bold" style="font-size: 8px;">Credit Risk</p>
+                                        <p class="mb-0 fw-bold text-success small">Low</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-off-primary text-white w-100 fw-bold small text-uppercase py-2 rounded-3" style="font-size: 10px; letter-spacing: 1px;">Action Profile</button>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- System Logs Mockup -->
+                    <div class="col-md-8">
+                        <div class="card border-0 shadow-sm p-4 h-100">
+                            <h6 class="text-uppercase small fw-bold text-muted mb-4 d-flex align-items-center gap-2">
+                                <i class="bi bi-activity text-off-secondary"></i> Critical System Logs
+                            </h6>
+                            <div class="d-flex flex-column gap-3">
+                                <div class="d-flex gap-3 position-relative ps-2 border-start border-danger border-2">
+                                    <div>
+                                        <div class="fw-bold small">Drought Warning Issued</div>
+                                        <div class="text-muted" style="font-size: 10px;">Automated SMS gateway: Status <span class="text-success fw-bold">DELIVERED</span></div>
+                                    </div>
+                                    <div class="ms-auto font-monospace text-muted" style="font-size: 9px;">TODAY, 09:12</div>
+                                </div>
+                                <div class="d-flex gap-3 position-relative ps-2 border-start border-success border-2">
+                                    <div>
+                                        <div class="fw-bold small">Geographic Audit Verified</div>
+                                        <div class="text-muted" style="font-size: 10px;">Plot mapping confirmed for ID-{{ farmers.0.id|default:"101" }}</div>
+                                    </div>
+                                    <div class="ms-auto font-monospace text-muted" style="font-size: 9px;">YESTERDAY, 14:30</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+{% endblock %}
